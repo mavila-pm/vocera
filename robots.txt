@@ -1,0 +1,5 @@
+# vocera.lat
+User-agent: *
+Allow: /
+
+Sitemap: https://vocera.lat/sitemap.xml
