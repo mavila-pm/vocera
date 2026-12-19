@@ -6,70 +6,68 @@
     "modalidad": "Remoto",
     "zona": "Todo el Perú",
     "pago": "Solo por comisión",
-    "gana": "S/ 200 a S/ 300 por venta",
-    "resumen": "Consigues la cita con el negocio. Nosotros presentamos, vendemos y hacemos la página web.",
+    "gana": "S/ 3,000 o más al mes",
+    "resumen": "Consigue la cita. Nosotros vendemos y hacemos la web.",
     "etiquetas": [
       "Freelance",
       "Remoto",
-      "Todo el Perú",
       "Horario libre",
-      "Sin exclusividad",
-      "1 año o más en ventas"
+      "Sin exclusividad"
     ],
     "haras": [
-      "Buscas negocios sin web, o con una que no les sirve.",
-      "Nos avisas, y confirmamos que nadie más lo esté atendiendo.",
-      "Hablas con quien decide, le dices el precio y agendas 15 minutos.",
-      "Confirmas la cita un día antes."
+      "Encuentras negocios que necesitan una web.",
+      "Hablas con quien decide.",
+      "Agendas 15 minutos con nosotros."
     ],
     "buscamos": [
-      "Un año o más vendiendo.",
-      "Que puedas explicarle a un negocio para qué le sirve una web.",
-      "Constancia: aquí nadie te controla el horario.",
-      "Factura para cobrar. Si no tienes RUC, puedes habilitarlo antes de tu primer pago."
+      "Un año o más en ventas.",
+      "Saber para qué le sirve una web a un negocio.",
+      "Factura, o ganas de habilitar tu RUC."
     ],
     "tramos": [
       [
         "1 a 4",
         "20 %",
-        "S/ 200"
+        "S/ 200 a S/ 800"
       ],
       [
         "5 a 9",
         "25 %",
-        "S/ 250"
+        "S/ 1,250 a S/ 2,250"
       ],
       [
         "10 o más",
         "30 %",
-        "S/ 300"
+        "S/ 3,000 o más"
       ]
     ],
     "cobro": [
-      "Cobras cuando tu cita termina en venta. Por la cita sola no hay pago.",
-      "El 20 % llega en 24 horas, desde que el cliente paga el adelanto y recibimos tu factura.",
-      "Si subes de tramo, la diferencia se paga al cierre del mes.",
-      "Empezar no te cuesta nada."
+      "Ganas cuando tu cita termina en venta.",
+      "Cobras el 20 % en 24 horas, desde el adelanto del cliente y tu factura.",
+      "Lo que suba por volumen se paga a fin de mes."
     ],
-    "ejemplo": "Con 5 ventas en el mes: 5 × S/ 250 = S/ 1,250. Es un ejemplo, no un ingreso garantizado.",
+    "ejemplo": "Cálculo con páginas de S/ 1,000. Tus ingresos dependen de tus ventas; no están garantizados.",
     "proceso": [
       [
-        "Postulas",
-        "Aquí mismo, en unos 2 minutos."
+        "Postula",
+        "2 minutos, aquí mismo."
       ],
       [
-        "Nos mandas un audio",
-        "Si encajas, te escribimos en un máximo de 48 horas y te pedimos 60 segundos sobre tu mejor venta."
+        "Manda un audio",
+        "60 segundos con tu mejor venta."
       ],
       [
         "Conversamos",
-        "15 minutos, con una venta simulada."
+        "15 minutos."
       ],
       [
         "Empiezas",
-        "Aceptas las condiciones por escrito y recibes tu material."
+        "Con tu material listo."
       ]
     ],
-    "busca": "setter vendedor ventas comisión citas web páginas prospección independiente remoto freelance"
+    "busca": "setter vendedor ventas comisión citas web páginas prospección independiente remoto freelance",
+    "con": "con 10 ventas",
+    "ganasub": "Con 10 ventas. Sin sueldo fijo.",
+    "gancho": "Tú abres la puerta. Nosotros presentamos, cerramos y hacemos la web. Cada venta te deja hasta S/ 300."
   }
 ]

@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), SAL = process.env.SALIDA || raiz;
 const WA = readFileSync(join(raiz, 'assets/js/config.js'), 'utf8').match(/whatsapp: '(\d+)'/)[1], WAV = '+' + WA.replace(/^(51)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4'), CORREO = 'mavila@vocera.lat', URLB = 'https://vocera.lat/';
-const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261219e';
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261219f';
 const vac = JSON.parse(readFileSync(join(raiz, 'fuente/vacantes.json'), 'utf8'));
 const marca = '<svg viewBox="0 0 121 100" aria-hidden="true"><path d="M36 0H68L32 100H0ZM89 0H121L85 100H53Z"/></svg>';
 const redes = [['Instagram', 'https://www.instagram.com/vocera.peru'], ['TikTok', 'https://www.tiktok.com/@vocera.peru'], ['Facebook', 'https://www.facebook.com/profile.php?id=100091700103082'], ['LinkedIn', 'https://www.linkedin.com/company/vocera-peru/']];
@@ -159,24 +159,24 @@ const dato = (i, t) => `<span class="dato"><svg viewBox="0 0 24 24" aria-hidden=
 const dia = f => new Date(f + 'T12:00:00Z').toLocaleDateString('es-PE', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const fecha = v => `<time datetime="${v.publicado}" data-hace>Publicado el ${dia(v.publicado)}</time>`, lis = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`, modos = [...new Set(vac.map(v => v.modalidad))];
 pagina({
-  archivo: 'trabaja.html', titulo: 'Trabaja con nosotros: setter freelance de ventas | Vocera', desc: 'Buscamos setter freelance de ventas en todo el Perú. Trabajo remoto y solo por comisión: de 20 % a 30 % por cada venta, sin sueldo fijo.', js: ['trabaja'],
+  archivo: 'trabaja.html', titulo: 'Trabaja con nosotros: setter freelance de ventas | Vocera', desc: 'Setter freelance de ventas, remoto. Gana S/ 3,000 o más al mes con 10 ventas. Solo por comisión, sin sueldo fijo.', js: ['trabaja'],
   cuerpo: `<section class="portal__cab" data-tema="senal"><h1>Trabaja con nosotros</h1>
 <div class="buscador" role="search"><label class="oculto" for="b-texto">Buscar puesto o palabra clave</label><input id="b-texto" type="search" placeholder="Buscar puesto o palabra clave" autocomplete="off">${modos.length > 1 ? `<label class="oculto" for="b-modo">Modalidad</label><select id="b-modo"><option value="">Toda modalidad</option>${modos.map(a => `<option>${a}</option>`).join('')}</select>` : ''}</div></section>
 <section class="portal" data-tema="papel" aria-label="Puestos"><div class="portal__lista"><p class="portal__cuenta" role="status">${vac.length === 1 ? '1 puesto abierto' : vac.length + ' puestos abiertos'}</p>
-${vac.map(v => `<a class="puesto" href="#${v.id}" data-id="${v.id}" data-modo="${v.modalidad}" data-busca="${[v.titulo, v.modalidad, v.zona, v.pago, v.resumen, v.busca].join(' ')}">${fecha(v)}<span class="puesto__t">${logo}<span><strong>${v.titulo}</strong><span>Vocera</span></span></span><span class="puesto__r">${v.resumen}</span><span class="puesto__d">${dato('modo', v.modalidad)}${dato('zona', v.zona)}${dato('pago', v.pago)}</span></a>`).join('\n')}
+${vac.map(v => `<a class="puesto" href="#${v.id}" data-id="${v.id}" data-modo="${v.modalidad}" data-busca="${[v.titulo, v.modalidad, v.zona, v.pago, v.resumen, v.busca].join(' ')}">${fecha(v)}<span class="puesto__t">${logo}<span><strong>${v.titulo}</strong><span>Vocera</span></span></span><span class="puesto__g"><b>${v.gana}</b> ${v.con}</span><span class="puesto__r">${v.resumen}</span><span class="puesto__d">${dato('modo', v.modalidad)}${dato('zona', v.zona)}${dato('pago', v.pago)}</span></a>`).join('\n')}
 <p class="portal__nada" hidden>Ningún puesto coincide con tu búsqueda. <button type="button" class="enlace-btn" data-limpia>Ver todos</button></p>
 ${vac.length === 1 ? '<p class="portal__nota">Es nuestra única búsqueda abierta por ahora.</p>' : ''}</div>
 <div class="portal__detalle">${vac.map((v, n) => `<article class="ficha${n ? '' : ' activa'}" id="${v.id}" aria-labelledby="t-${v.id}">
 <a class="ficha__volver" href="#lista">Volver a los puestos</a>
-<header class="ficha__cab"><div class="ficha__t">${logo}<div><h2 id="t-${v.id}" tabindex="-1">${v.titulo}</h2><p>Vocera, agencia de marketing. ${fecha(v)}</p></div></div><div class="ficha__accion"><p><strong>${v.gana}</strong><span>Sin sueldo fijo</span></p><button class="btn" type="button" data-postula="${v.id}">Postular</button></div></header>
+<header class="ficha__cab"><div class="ficha__t">${logo}<div><h2 id="t-${v.id}" tabindex="-1">${v.titulo}</h2><p>Vocera, agencia de marketing. ${fecha(v)}</p></div></div><div class="ficha__accion"><p><strong>${v.gana}</strong><span>${v.ganasub}</span></p><button class="btn" type="button" data-postula="${v.id}">Postular</button></div></header>
 <ul class="etiquetas" aria-label="Datos clave">${v.etiquetas.map(x => `<li>${x}</li>`).join('')}</ul>
-<p class="ficha__claro"><strong>Es un trabajo freelance y solo por comisión.</strong> No hay sueldo fijo, planilla ni horario. ${v.resumen}</p>
+<div class="ficha__gana"><p class="ficha__monto"><strong>${v.gana}</strong> ${v.con}</p><p>${v.gancho}</p><p class="ficha__claro">Trabajo freelance y solo por comisión: no hay sueldo fijo.</p></div>
 <div class="ficha__dos"><section><h3>Qué harás</h3>${lis(v.haras)}</section><section><h3>Qué buscamos</h3>${lis(v.buscamos)}</section></div>
-<section><h3>Cómo se paga</h3><div class="ficha__pago"><table class="tramos"><caption>Comisión por cada página de S/ 1,000</caption><thead><tr><th scope="col">Ventas en el mes</th><th scope="col">Comisión</th><th scope="col">Por venta</th></tr></thead><tbody>${v.tramos.map(t => `<tr>${t.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><div>${lis(v.cobro)}</div></div><p class="ficha__ej">${v.ejemplo}</p></section>
+<section><h3>Cómo se paga</h3><div class="ficha__pago"><table class="tramos"><caption class="oculto">Comisión e ingreso según tus ventas del mes</caption><thead><tr><th scope="col">Ventas en el mes</th><th scope="col">Comisión</th><th scope="col">Ganas al mes</th></tr></thead><tbody>${v.tramos.map(t => `<tr>${t.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><div>${lis(v.cobro)}</div></div><p class="ficha__ej">${v.ejemplo}</p></section>
 <section><h3>Cómo es el proceso</h3><ol class="proceso">${v.proceso.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ol></section>
 <section class="ficha__priv"><h3>Qué hacemos con tus datos</h3><p>Vocera usa tu nombre, WhatsApp, ciudad, experiencia y el canal por el que llegaste solo para evaluar tu postulación y contactarte. No los vendemos. Puedes pedir que los corrijamos o eliminemos en <a href="mailto:${CORREO}">${CORREO}</a>. <a href="privacidad.html#postulantes">Leer la política de privacidad</a></p></section>
 </article>`).join('\n')}</div></section>
-<div class="postbar" hidden><p><strong>${vac[0].gana}</strong><span>Sin sueldo fijo</span></p><button class="btn" type="button" data-postula="${vac[0].id}">Postular</button></div>
+<div class="postbar" hidden><p><strong>${vac[0].gana}</strong><span>${vac[0].ganasub}</span></p><button class="btn" type="button" data-postula="${vac[0].id}">Postular</button></div>
 <dialog class="postula" id="postula" aria-labelledby="postula-t"><div class="postula__cab">${logo}<p><strong class="postula__puesto"></strong><span>Vocera</span></p><button class="postula__x" type="button">Cerrar</button></div><div class="postula__avance"><p></p><div role="progressbar" aria-label="Avance de la postulación" aria-valuemin="0"><i></i></div></div><div class="postula__cuerpo"></div></dialog>
 <noscript><p class="sinjs">Para postular, escríbenos por WhatsApp al ${WAV}.</p></noscript>`
 });
