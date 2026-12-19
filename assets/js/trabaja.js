@@ -29,21 +29,19 @@
   ];
   var ACEPTO = { n: 'acepto', tipo: 'acepto', t: 'Soy mayor de 18 años y acepto que Vocera use estos datos solo para evaluar mi postulación y contactarme.' };
   var FORM = {
-    setter: { nombre: 'Setter comercial', pasos: [
-      { t: 'Antes de empezar', c: [{ n: 'comision', t: 'El trabajo es 100 % por comisión, sin sueldo fijo. ¿Te interesa?', tipo: 'una', op: ['Sí, me interesa', 'No, busco sueldo fijo'], corta: 'No, busco sueldo fijo' }] },
-      { t: 'Sobre ti', c: SOBRE },
-      { t: 'Tu experiencia en ventas', c: [
-        { n: 'experiencia', t: '¿Cuánta experiencia tienes en ventas?', tipo: 'una', op: ['Menos de 1 año', '1 a 2 años', '3 a 5 años', 'Más de 5 años'] },
-        { n: 'clientes', t: '¿A quién le has vendido?', tipo: 'varias', op: ['Negocios pequeños', 'Empresas medianas o grandes', 'Público en general', 'Todavía no he vendido'], solo: 'Todavía no he vendido' },
-        { n: 'venta', t: 'Cuéntanos tu mejor venta', tipo: 'area', ayuda: 'Qué vendiste, a qué tipo de cliente, por cuánto y cómo lo lograste. Si aún no has vendido, cuéntanos cómo convenciste a alguien.', min: 40 }] },
+    ventas: { nombre: 'Freelance de ventas', pasos: [
+      { t: 'Dos preguntas primero', c: [
+        { n: 'comision', t: 'Se gana solo por comisión, sin sueldo fijo. ¿Te interesa?', tipo: 'una', op: ['Sí, me interesa', 'No, busco sueldo fijo'], corta: 'No, busco sueldo fijo', adios: 'Hoy esta oportunidad es solo por comisión. Si abrimos un puesto con sueldo, lo verás en esta página.' },
+        { n: 'experiencia', t: '¿Cuánta experiencia tienes en ventas?', tipo: 'una', op: ['Menos de 1 año', '1 a 2 años', '3 a 5 años', 'Más de 5 años'], corta: 'Menos de 1 año', adios: 'Para esta búsqueda pedimos al menos un año en ventas. Vuelve cuando lo tengas: nos interesa la gente que vende.' }] },
       { t: 'Cómo vendes', c: [
-        { n: 'objecion', t: 'El dueño de un negocio te dice: «Ya tengo Facebook, no necesito una web». ¿Qué le respondes?', tipo: 'area', ayuda: 'Escríbelo como se lo dirías por teléfono.', min: 30 },
-        { n: 'contactos', t: '¿A cuántos negocios que ya te conocen podrías ofrecerles una página esta semana?', tipo: 'una', op: ['Ninguno todavía', '1 a 4', '5 a 10', 'Más de 10'] },
-        { n: 'rubros', t: '¿De qué rubros son?', tipo: 'texto', opcional: true, ayuda: 'Por ejemplo: restaurantes, talleres, clínicas. No pongas nombres ni teléfonos.' }] },
-      { t: 'Para terminar', c: [
-        { n: 'horas', t: '¿Cuántas horas a la semana podrías dedicarle?', tipo: 'una', op: ['Menos de 10', '10 a 20', 'Más de 20'] },
-        { n: 'recibos', t: '¿Puedes emitir recibos por honorarios?', tipo: 'una', op: ['Sí', 'Todavía no, pero puedo habilitarlo', 'No'] },
-        { n: 'perfil', t: 'LinkedIn o Facebook', tipo: 'texto', opcional: true }, ACEPTO] }] },
+        { n: 'negocios', t: '¿Le has vendido a negocios o empresas?', tipo: 'una', op: ['Sí', 'No, solo a público general'] },
+        { n: 'contactos', t: '¿A cuántos negocios que ya te conocen podrías ofrecerles una web esta semana?', tipo: 'una', op: ['Ninguno todavía', '1 a 4', '5 a 10', 'Más de 10'] },
+        { n: 'rubros', t: '¿De qué rubros son?', tipo: 'texto', opcional: true, ayuda: 'Por ejemplo: restaurantes, talleres, clínicas. No pongas nombres ni teléfonos.' },
+        { n: 'venta', t: 'Cuéntanos tu mejor venta', tipo: 'area', ayuda: 'Qué vendiste, a quién, por cuánto y cómo lo lograste.', min: 40 },
+        { n: 'web', t: '¿Cuánto sabes de páginas web?', tipo: 'una', op: ['Puedo explicar para qué sirven', 'Lo básico', 'Casi nada'] }] },
+      { t: 'Tu tiempo y tus datos', c: [
+        { n: 'horas', t: '¿Cuántas horas a la semana le darías?', tipo: 'una', op: ['Menos de 10', '10 a 20', 'Más de 20'] },
+        { n: 'factura', t: '¿Puedes emitir factura?', tipo: 'una', op: ['Sí', 'Tengo RUC, pero no facturo', 'No tengo RUC'] }].concat(SOBRE, [ACEPTO]) }] },
     creador: { nombre: 'Creador de contenido', pasos: [
       { t: 'Sobre ti', c: SOBRE },
       { t: 'Tu contenido', c: [
@@ -58,6 +56,9 @@
         { n: 'venta', t: 'Cuéntanos un trabajo del que estés orgulloso', tipo: 'area', ayuda: 'Qué hiciste y qué resultado tuvo.', min: 30 },
         { n: 'perfil', t: 'Portafolio o LinkedIn', tipo: 'texto', opcional: true }, ACEPTO] }] }
   };
+
+  /* Canal de origen: el enlace de cada publicación lleva ?c=facebook, ?c=linkedin, etc. */
+  var canal = (/[?&]c=([\w-]{1,30})/.exec(location.search) || [])[1] || ''; try { canal = canal || sessionStorage.getItem('vocera-canal') || 'web'; sessionStorage.setItem('vocera-canal', canal); } catch (e) { canal = canal || 'web'; }
 
   /* ---------- Ventana de postulación ---------- */
   var dlg = q('#postula'), cuerpo = q('.postula__cuerpo', dlg), actual, paso, datos, guardado = {};
@@ -96,7 +97,7 @@
       e.preventDefault(); lee(); var malo = null;
       p.c.forEach(function (c) { var w = q('[data-n="' + c.n + '"]', f), m = falla(c); V.error(q('input,textarea', w), m); if (m && !malo) malo = q('input,textarea', w); });
       if (malo) { malo.focus(); return; }
-      if (p.c.some(function (c) { return c.corta && datos[c.n] === c.corta; })) return cierre('Gracias por decirlo desde el inicio.', 'Hoy esta oportunidad es solo por comisión, así que no guardamos tus datos. Si más adelante abrimos un puesto con sueldo fijo, lo verás en esta página.');
+      var no = p.c.filter(function (c) { return c.corta && datos[c.n] === c.corta; })[0]; if (no) return cierre('Esta vez no es para ti.', no.adios + ' No guardamos ningún dato tuyo.');
       if (!ult) { paso++; dibuja(true); return; } envia(q('[type=submit]', f));
     });
     cuerpo.replaceChildren(f); dlg.scrollTop = 0; cuerpo.scrollTop = 0; if (foco) q('h2', f).focus();
@@ -106,13 +107,13 @@
     FORM[actual].pasos.forEach(function (p) { p.c.forEach(function (c) { if (c.tipo === 'acepto' || !datos[c.n] || !datos[c.n].length) return; t += '\n*' + c.t.replace(/\*/g, '') + '*\n' + [].concat(datos[c.n]).join(', ') + '\n'; }); }); return t;
   }
   function envia(b) {
-    var porWa = V.wa(resumen()), setter = actual === 'setter', audio = V.wa('Hola, Vocera. Postulé como setter. Soy ' + datos.nombre + '. Aquí va mi audio:');
-    if (!V.postulaciones) return cierre('Te falta un paso.', 'Envía tu postulación por WhatsApp: ya está redactada.' + (setter ? ' Luego mándanos un audio de 60 segundos con tu mejor venta. Escuchamos primero a quienes lo envían.' : ''), porWa, 'Enviar por WhatsApp');
-    b.disabled = true; b.textContent = 'Enviando…'; var env = { tipo: actual, sitio: '' }; Object.keys(datos).forEach(function (k) { env[k] = Array.isArray(datos[k]) ? datos[k].join(', ') : datos[k]; });
+    var porWa = V.wa(resumen()), ventas = actual === 'ventas';
+    if (!V.postulaciones) return cierre('Te falta un paso.', 'Envíanos tu postulación por WhatsApp: ya está redactada.', porWa, 'Enviar por WhatsApp');
+    var t = b.textContent; b.disabled = true; b.textContent = 'Enviando…'; var env = { tipo: actual, sitio: '', canal: canal }; Object.keys(datos).forEach(function (k) { env[k] = Array.isArray(datos[k]) ? datos[k].join(', ') : datos[k]; });
     V.enviar(V.postulaciones, env).then(function (r) {
       V.evento('SubmitApplication', { content_name: actual }); guardado[actual] = null;
-      cierre(r === 'previa' ? 'Vista previa: no se guardó nada.' : 'Recibimos tu postulación.', setter ? 'Ahora envíanos un audio de 60 segundos con tu mejor venta. Escuchamos primero a quienes lo envían.' : 'Si tu perfil encaja con un proyecto, te escribiremos por WhatsApp.', setter ? audio : null, 'Enviar mi audio');
-    }, function () { cierre('No pudimos guardar tu postulación.', 'Envíala por WhatsApp: ya está redactada y no pierdes nada de lo que escribiste.', porWa, 'Enviar por WhatsApp'); });
+      cierre(r === 'previa' ? 'Vista previa: no se guardó nada.' : 'Recibimos tu postulación.', ventas ? 'Si encajas, te escribimos por WhatsApp en un máximo de 48 horas. Ve pensando en tu mejor venta: te la vamos a preguntar.' : 'Si hay un proyecto para ti, te escribimos por WhatsApp.');
+    }, function () { b.disabled = false; b.textContent = t; var e = q('.postula__falla', cuerpo) || el('p', { class: 'postula__falla', role: 'alert' }); e.textContent = 'No se pudo enviar. Lo que escribiste sigue aquí: revisa tu conexión y vuelve a intentarlo.'; b.parentNode.before(e); });
   }
   function cierre(t, p, url, boton) {
     q('.postula__avance', dlg).hidden = true; var c = el('div', { class: 'postula__fin' }, [el('h2', { tabindex: '-1', id: 'postula-t' }, t), el('p', {}, p)]);

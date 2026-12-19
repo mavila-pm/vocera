@@ -25,23 +25,17 @@
   addEventListener('resize', function () { if (innerWidth > 980 && men.classList.contains('abierto')) menu(false); });
 
   /* Cabecera: se esconde al bajar, vuelve al subir y toma el color de lo que tiene debajo */
-  var antes = scrollY, zonas = qa('[data-tema]'), tic = false;
+  var porta = q('.porta'), burb = q('.burbuja'), antes = scrollY, zonas = qa('[data-tema]'), tic = false;
   V.tema = function () {
     tic = false; var y = scrollY, i, r, t = null, z;
     for (i = zonas.length - 1; i >= 0; i--) { z = zonas[i]; r = z.getBoundingClientRect(); if (r.top <= 36 && r.bottom > 36) { t = z.dataset.tema; break; } }
     if (t) cab.dataset.sobre = t;
-    var escena = q('.senal'), enE = escena && escena.getBoundingClientRect().bottom > 80;
-    cab.classList.toggle('solida', y > 40 && !enE);
-    if (Math.abs(y - antes) > 6) { cab.classList.toggle('oculta', y > antes && y > 400 && !enE && !men.classList.contains('abierto')); antes = y; }
+    cab.classList.toggle('solida', y > 40);
+    if (porta) burb.classList.toggle('fuera', y < porta.offsetHeight * .35);
+    if (Math.abs(y - antes) > 6) { cab.classList.toggle('oculta', y > antes && y > 400 && !men.classList.contains('abierto')); antes = y; }
   };
   addEventListener('scroll', function () { if (!tic) { tic = true; requestAnimationFrame(V.tema); } }, { passive: true }); V.tema();
   cab.addEventListener('focusin', function () { cab.classList.remove('oculta'); });
-
-  /* Entradas: solo los elementos marcados, una vez */
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }); }, { threshold: .18 });
-    qa('[data-entra]').forEach(function (e) { io.observe(e); });
-  } else qa('[data-entra]').forEach(function (e) { e.classList.add('visto'); });
 
   /* Enlaces de WhatsApp */
   d.addEventListener('click', function (e) { var a = e.target.closest('a[href*="wa.me/"]'); if (a) V.evento('Contact', { content_name: 'whatsapp' }); });
@@ -85,6 +79,6 @@
     V.enviar(V.consultas, { formType: 'marca', marca: val('marca'), sector: '', web: val('web'), objetivo: val('objetivo'), publico: '', email: val('email'), mensaje: [extra, val('mensaje')].filter(Boolean).join(' | ') })
       .then(function (r) { V.evento('Lead', { content_name: 'contacto' }); fin(r === 'previa' ? 'Vista previa: tus datos no se guardaron. En vocera.lat sí llegarán a la hoja.' : 'Recibimos tu consulta.', 'Para avanzar más rápido, envíanos el mismo resumen por WhatsApp.'); },
         function () { fin('No pudimos guardar tu consulta.', 'Envíanosla por WhatsApp: ya está redactada.'); });
-    function fin(a, c) { var p = q('#fin-contacto'); q('h3', p).textContent = a; q('p', p).textContent = c; q('a', p).href = V.wa(txt); f.hidden = true; p.hidden = false; p.focus(); b.disabled = false; b.textContent = 'Enviar consulta'; }
+    function fin(a, c) { var p = q('#fin-contacto'); q('h3', p).textContent = a; q('p', p).textContent = c; q('a', p).href = V.wa(txt); f.hidden = true; p.hidden = false; p.focus(); b.disabled = false; b.textContent = 'Pedir reunión'; }
   });
 })();

@@ -1,34 +1,31 @@
-/* VOCERA · Arma tu plan. Tres respuestas, un orden de prioridades y un mensaje listo para WhatsApp. */
+/* VOCERA · Arma tu pedido: lo que marcas se imprime en el ticket y sale por WhatsApp. */
 (function () {
   'use strict';
-  var r = document.getElementById('plan'); if (!r) return;
-  var pdv = r.dataset.pdv === '1', est = { objetivo: null, canal: [], falta: [] };
+  var r = document.getElementById('plan'), t = document.querySelector('.ticket'); if (!r || !t) return;
+  var lin = t.querySelector('.ticket__lin'), env = t.querySelector('a'), vacio = lin.firstElementChild, antes = {};
+  /* m = marketing, p = punto de venta, c = creatividad, w = web */
   var PESO = {
-    objetivo: { 'Recibir más consultas': { web: 3, contenido: 1 }, 'Lanzar un producto o servicio': { contenido: 3, web: 2, pdv: 2 }, 'Que me elijan y no a otro': { contenido: 3, web: 1, pdv: 1 }, 'Vender más en tiendas': { pdv: 4, contenido: 1 } },
-    canal: { 'Internet o redes': { web: 2, contenido: 1 }, 'WhatsApp': { web: 2 }, 'Local propio': { contenido: 1, web: 1, pdv: 1 }, 'Tiendas o distribuidores': { pdv: 3 }, 'Vendedores': { web: 1, contenido: 1 } },
-    falta: { 'Página web': { web: 3 }, 'Logo e identidad': { contenido: 3 }, 'Contenido para redes': { contenido: 2 }, 'Presencia en tiendas': { pdv: 3 } }
+    objetivo: { 'Recibir más consultas': { w: 3, m: 1 }, 'Lanzar algo nuevo': { c: 3, m: 2, p: 1, w: 1 }, 'Que me elijan a mí': { c: 3, m: 1 }, 'Vender más en tiendas': { p: 4, c: 1 } },
+    canal: { 'Redes': { c: 1, w: 1 }, 'WhatsApp': { w: 2 }, 'Mi local': { c: 1, p: 1 }, 'Bodegas o distribuidores': { p: 3 }, 'Vendedores': { m: 1, w: 1 } },
+    falta: { 'Página web': { w: 3 }, 'Logo y marca': { c: 3 }, 'Contenido': { c: 2 }, 'Presencia en tiendas': { p: 3 }, 'Un plan': { m: 4 } }
   };
   var F = {
-    web: { n: 'Web', t: 'Empieza por la web', p: 'Es donde una persona interesada se convierte en consulta. Sin eso, lo que inviertas en difusión se pierde.', pasos: ['Definir la consulta que quieres recibir', 'Diseñar la página alrededor de esa acción', 'Conectarla con tu WhatsApp y medirla'] },
-    contenido: { n: 'Contenido', t: 'Empieza por el mensaje', p: 'Antes de difundir, tu cliente tiene que entender por qué elegirte. El contenido se encarga de eso.', pasos: ['Ordenar el mensaje y la identidad', 'Producir las primeras piezas', 'Publicar, medir y repetir lo que funciona'] },
-    pdv: { n: 'Punto de venta', t: 'Empieza por el punto de venta', p: 'Tu venta se decide frente al producto. Ahí tiene que verse, entenderse y estar disponible.', pasos: ['Priorizar canales y tiendas', 'Definir visibilidad y material por tienda', 'Ejecutar un piloto y medir rotación'] }
+    w: ['Tecnología', 'Una página que convierta la visita en conversación.'],
+    c: ['Creatividad', 'Una idea clara de por qué elegirte a ti.'],
+    p: ['Trade marketing', 'Que tu producto se vea y rote donde ya está.'],
+    m: ['Marketing', 'Un plan que ponga orden antes de gastar.']
   };
-  var claves = pdv ? ['web', 'contenido', 'pdv'] : ['web', 'contenido'];
-  r.addEventListener('change', function (e) {
-    var i = e.target; if (!i.name) return;
-    if (i.type === 'radio') est[i.name] = i.value; else est[i.name] = [].filter.call(r.querySelectorAll('[name="' + i.name + '"]'), function (x) { return x.checked; }).map(function (x) { return x.value; });
-    pinta();
+  function marcados(n) { return [].map.call(r.querySelectorAll('[name="' + n + '"]:checked'), function (x) { return x.value; }); }
+  function fila(a, b, c) { var d = document.createElement('p'), k = a + b; d.className = 'fila' + (c || '') + (antes[k] ? '' : ' nueva'); [a, b].forEach(function (x) { var s = document.createElement('span'); s.textContent = x; d.append(s); }); ahora[k] = 1; return d; }
+  var ahora = {};
+  r.addEventListener('change', function () {
+    var o = marcados('objetivo')[0], ca = marcados('canal'), fa = marcados('falta'), s = { w: 0, c: 0, p: 0, m: .5 }, hay = o || ca.length || fa.length;
+    if (!hay) { lin.replaceChildren(vacio); env.hidden = true; antes = {}; return; }
+    [[PESO.objetivo, o ? [o] : []], [PESO.canal, ca], [PESO.falta, fa]].forEach(function (g) { g[1].forEach(function (v) { Object.keys(g[0][v]).forEach(function (k) { s[k] += g[0][v][k]; }); }); });
+    var or = Object.keys(s).sort(function (a, b) { return s[b] - s[a]; }), l = []; ahora = {};
+    if (o) l.push(fila('Quiero', o)); if (ca.length) l.push(fila('Me compran por', ca.join(', '))); if (fa.length) l.push(fila('Me falta', fa.join(', ')));
+    l.push(fila('Empezar por', F[or[0]][0], ' fila--total')); l.push(fila('', F[or[0]][1], ' fila--nota')); if (s[or[1]] >= 1) l.push(fila('Después', F[or[1]][0]));
+    lin.replaceChildren.apply(lin, l); antes = ahora; env.hidden = false;
+    env.href = window.VOCERA.wa('Hola, Vocera. Este es mi pedido:\n' + (o ? '\nQuiero: ' + o : '') + (ca.length ? '\nMe compran por: ' + ca.join(', ') : '') + (fa.length ? '\nMe falta: ' + fa.join(', ') : '') + '\nEmpezar por: ' + F[or[0]][0] + '\n\n¿Conversamos?');
   });
-  function pinta() {
-    var p = { web: 0, contenido: 0, pdv: 0 }, suma = function (o) { Object.keys(o || {}).forEach(function (k) { p[k] += o[k]; }); };
-    suma(PESO.objetivo[est.objetivo]); est.canal.forEach(function (c) { suma(PESO.canal[c]); }); est.falta.forEach(function (c) { suma(PESO.falta[c]); });
-    var orden = claves.slice().sort(function (a, b) { return p[b] - p[a]; }), max = Math.max(1, p[orden[0]]), listo = !!est.objetivo;
-    claves.forEach(function (k) { var b = r.querySelector('[data-frente="' + k + '"]'); b.style.setProperty('--v', listo ? Math.max(.12, p[k] / max) : .12); b.classList.toggle('gana', listo && k === orden[0]); });
-    r.querySelector('.plan__vacio').hidden = listo; var o = r.querySelector('.plan__listo'); o.hidden = !listo; if (!listo) return;
-    var g = F[orden[0]], s = F[orden[1]];
-    o.querySelector('h3').textContent = g.t; o.querySelector('p').textContent = g.p;
-    o.querySelector('ol').replaceChildren.apply(o.querySelector('ol'), g.pasos.map(function (x) { var l = document.createElement('li'); l.textContent = x; return l; }));
-    o.querySelector('.plan__luego').textContent = p[orden[1]] ? 'Después: ' + s.n.toLowerCase() + '.' : '';
-    o.querySelector('a').href = window.VOCERA.wa('Hola, Vocera. Armé mi plan en la web:\n\nObjetivo: ' + est.objetivo + (est.canal.length ? '\nMe compran por: ' + est.canal.join(', ') : '') + (est.falta.length ? '\nMe falta: ' + est.falta.join(', ') : '') + '\nPor dónde empezar: ' + g.n + '\n\n¿Conversamos?');
-  }
 })();

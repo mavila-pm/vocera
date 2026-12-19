@@ -1,34 +1,111 @@
 [
   {
-    "id": "setter", "titulo": "Setter comercial de páginas web", "area": "Ventas", "modalidad": "A distancia, Perú", "pago": "20 % a 30 % por venta",
-    "resumen": "Consigue reuniones con negocios que necesitan una web. Nosotros presentamos, cerramos y la hacemos.",
-    "datos": [["Ganas", "S/ 200 a S/ 300 por venta"], ["Bonos de arranque", "Hasta S/ 250"], ["Pago", "Comisión base en 24 horas desde el adelanto del cliente"], ["Horario", "Libre y sin exclusividad"]],
-    "bloques": [
-      ["Qué harás", ["Contactar negocios a los que una web les traería más clientes.", "Detectar si hay interés real y agendar la reunión.", "Entregarnos la información básica del negocio. Desde ahí, Jhostin y Mauro presentan, cierran y hacen la página."]],
-      ["Encajas si", ["Has vendido o sabes convencer, y puedes contarlo con un ejemplo.", "Hablas claro por teléfono y por WhatsApp.", "Eres constante sin que nadie te persiga."]],
-      ["Lo que debes saber", ["Es un trabajo independiente, 100 % por comisión y sin sueldo fijo.", "Solo se paga por venta concretada, no por reunión.", "No pagas nada para empezar."]]
+    "id": "ventas",
+    "titulo": "Freelance de ventas",
+    "area": "Ventas",
+    "modalidad": "A distancia, Perú",
+    "pago": "20 % a 30 % por cada venta",
+    "resumen": "Consigues la cita. Nosotros presentamos, vendemos y hacemos la página.",
+    "tramos": [
+      [
+        "1 a 4",
+        "20 %",
+        "S/ 200"
+      ],
+      [
+        "5 a 9",
+        "25 %",
+        "S/ 250"
+      ],
+      [
+        "10 o más",
+        "30 %",
+        "S/ 300"
+      ]
     ],
-    "proceso": ["Postulas aquí en unos 4 minutos.", "Nos envías un audio de 60 segundos con tu mejor venta.", "Si encajas, conversamos y empiezas."],
-    "busca": "vendedor ventas comisión web páginas llamadas prospección independiente remoto"
+    "bloques": [
+      [
+        "Tu trabajo",
+        [
+          "Encuentras negocios sin web, o con una que no les sirve.",
+          "Nos avisas y confirmamos que nadie más lo esté atendiendo.",
+          "Hablas con quien decide, le dices el precio y agendas 15 minutos."
+        ]
+      ],
+      [
+        "Pedimos",
+        [
+          "Un año o más en ventas.",
+          "Saber explicar para qué le sirve una web a un negocio.",
+          "Factura para cobrar. Si no tienes RUC, puedes habilitarlo antes de tu primer pago."
+        ]
+      ],
+      [
+        "Hablemos claro",
+        [
+          "No hay sueldo fijo: cobras cuando tu cita termina en venta.",
+          "Trabajas como independiente, sin horario ni exclusividad.",
+          "Cobras el 20 % en 24 horas, desde que el cliente paga el adelanto y recibimos tu factura. Lo que suba por volumen se paga al cierre del mes.",
+          "Empezar no te cuesta nada."
+        ]
+      ]
+    ],
+    "proceso": [
+      "Postulas aquí en 2 minutos.",
+      "Si encajas, te escribimos en un máximo de 48 horas y te pedimos un audio de 60 segundos.",
+      "Conversamos 15 minutos y, si pasas, empiezas."
+    ],
+    "busca": "setter vendedor ventas comisión citas web páginas prospección independiente remoto"
   },
   {
-    "id": "creador", "titulo": "Creador de contenido", "area": "Contenido", "modalidad": "Por proyecto", "pago": "Según proyecto",
-    "resumen": "Crea videos y fotos para marcas que encajen con tu estilo. Te convocamos cuando hay campaña.",
-    "datos": [["Pago", "Se acuerda por proyecto"], ["Dónde", "Según la campaña"]],
+    "id": "creador",
+    "titulo": "Creador de contenido",
+    "area": "Creatividad",
+    "modalidad": "Por proyecto",
+    "pago": "Se acuerda por proyecto",
+    "resumen": "Videos y fotos para marcas que van con tu estilo.",
     "bloques": [
-      ["Qué harás", ["Entender el mensaje de la marca y contarlo a tu manera.", "Producir las piezas acordadas y cumplir las fechas."]],
-      ["Encajas si", ["Comunicas con claridad y tienes criterio propio.", "Cuidas la imagen, el sonido y los tiempos."]],
-      ["Lo que debes saber", ["Es una convocatoria abierta: guardamos tu perfil y te escribimos cuando haya una campaña para ti."]]
+      [
+        "Tu trabajo",
+        [
+          "Entender qué quiere decir la marca y contarlo a tu manera.",
+          "Entregar las piezas acordadas en la fecha acordada."
+        ]
+      ],
+      [
+        "Hablemos claro",
+        [
+          "Es una convocatoria abierta: te escribimos cuando haya una campaña para ti.",
+          "Piezas, fechas y pago se acuerdan antes de grabar."
+        ]
+      ]
     ],
-    "proceso": ["Nos dejas tu perfil y una pieza tuya.", "Te escribimos si hay un proyecto que encaje.", "Acordamos piezas, fechas y pago antes de empezar."],
-    "busca": "ugc influencer video fotografía tiktok instagram redes"
+    "proceso": [
+      "Nos muestras lo que haces.",
+      "Te escribimos si hay un proyecto que encaje."
+    ],
+    "busca": "ugc influencer video fotografía tiktok instagram redes contenido"
   },
   {
-    "id": "talento", "titulo": "¿No ves tu puesto?", "area": "Otras áreas", "modalidad": "Banco de talento", "pago": "Sin vacante abierta",
-    "resumen": "Déjanos tu perfil de diseño, contenido, desarrollo o trade marketing para próximos proyectos.",
-    "datos": [["Estado", "No es una vacante: es nuestro banco de talento"]],
-    "bloques": [["Cómo funciona", ["Guardamos tu perfil y lo revisamos primero cuando aparece un proyecto de tu área.", "No prometemos una fecha ni un puesto."]]],
-    "proceso": ["Nos cuentas qué sabes hacer.", "Te escribimos si surge algo para ti."],
+    "id": "talento",
+    "titulo": "Otro perfil",
+    "area": "Otras áreas",
+    "modalidad": "Sin vacante abierta",
+    "pago": "Banco de talento",
+    "resumen": "Diseño, desarrollo, redes o trade marketing: déjanos tus datos.",
+    "bloques": [
+      [
+        "Hablemos claro",
+        [
+          "Hoy no hay una vacante de tu área.",
+          "Guardamos tu perfil y lo miramos primero cuando la haya. No podemos prometerte una fecha."
+        ]
+      ]
+    ],
+    "proceso": [
+      "Nos cuentas qué haces bien.",
+      "Te escribimos si aparece algo para ti."
+    ],
     "busca": "diseño desarrollo web trade marketing redes diseñador programador practicante"
   }
 ]
