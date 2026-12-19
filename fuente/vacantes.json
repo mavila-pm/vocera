@@ -1,11 +1,33 @@
 [
   {
-    "id": "ventas",
-    "titulo": "Freelance de ventas",
-    "area": "Ventas",
-    "modalidad": "A distancia, Perú",
-    "pago": "20 % a 30 % por cada venta",
-    "resumen": "Consigues la cita. Nosotros presentamos, vendemos y hacemos la página.",
+    "id": "setter",
+    "titulo": "Setter freelance de ventas",
+    "publicado": "2026-12-19",
+    "modalidad": "Remoto",
+    "zona": "Todo el Perú",
+    "pago": "Solo por comisión",
+    "gana": "S/ 200 a S/ 300 por venta",
+    "resumen": "Consigues la cita con el negocio. Nosotros presentamos, vendemos y hacemos la página web.",
+    "etiquetas": [
+      "Freelance",
+      "Remoto",
+      "Todo el Perú",
+      "Horario libre",
+      "Sin exclusividad",
+      "1 año o más en ventas"
+    ],
+    "haras": [
+      "Buscas negocios sin web, o con una que no les sirve.",
+      "Nos avisas, y confirmamos que nadie más lo esté atendiendo.",
+      "Hablas con quien decide, le dices el precio y agendas 15 minutos.",
+      "Confirmas la cita un día antes."
+    ],
+    "buscamos": [
+      "Un año o más vendiendo.",
+      "Que puedas explicarle a un negocio para qué le sirve una web.",
+      "Constancia: aquí nadie te controla el horario.",
+      "Factura para cobrar. Si no tienes RUC, puedes habilitarlo antes de tu primer pago."
+    ],
     "tramos": [
       [
         "1 a 4",
@@ -23,89 +45,31 @@
         "S/ 300"
       ]
     ],
-    "bloques": [
+    "cobro": [
+      "Cobras cuando tu cita termina en venta. Por la cita sola no hay pago.",
+      "El 20 % llega en 24 horas, desde que el cliente paga el adelanto y recibimos tu factura.",
+      "Si subes de tramo, la diferencia se paga al cierre del mes.",
+      "Empezar no te cuesta nada."
+    ],
+    "ejemplo": "Con 5 ventas en el mes: 5 × S/ 250 = S/ 1,250. Es un ejemplo, no un ingreso garantizado.",
+    "proceso": [
       [
-        "Tu trabajo",
-        [
-          "Encuentras negocios sin web, o con una que no les sirve.",
-          "Nos avisas y confirmamos que nadie más lo esté atendiendo.",
-          "Hablas con quien decide, le dices el precio y agendas 15 minutos."
-        ]
+        "Postulas",
+        "Aquí mismo, en unos 2 minutos."
       ],
       [
-        "Pedimos",
-        [
-          "Un año o más en ventas.",
-          "Saber explicar para qué le sirve una web a un negocio.",
-          "Factura para cobrar. Si no tienes RUC, puedes habilitarlo antes de tu primer pago."
-        ]
+        "Nos mandas un audio",
+        "Si encajas, te escribimos en un máximo de 48 horas y te pedimos 60 segundos sobre tu mejor venta."
       ],
       [
-        "Hablemos claro",
-        [
-          "No hay sueldo fijo: cobras cuando tu cita termina en venta.",
-          "Trabajas como independiente, sin horario ni exclusividad.",
-          "Cobras el 20 % en 24 horas, desde que el cliente paga el adelanto y recibimos tu factura. Lo que suba por volumen se paga al cierre del mes.",
-          "Empezar no te cuesta nada."
-        ]
-      ]
-    ],
-    "proceso": [
-      "Postulas aquí en 2 minutos.",
-      "Si encajas, te escribimos en un máximo de 48 horas y te pedimos un audio de 60 segundos.",
-      "Conversamos 15 minutos y, si pasas, empiezas."
-    ],
-    "busca": "setter vendedor ventas comisión citas web páginas prospección independiente remoto"
-  },
-  {
-    "id": "creador",
-    "titulo": "Creador de contenido",
-    "area": "Creatividad",
-    "modalidad": "Por proyecto",
-    "pago": "Se acuerda por proyecto",
-    "resumen": "Videos y fotos para marcas que van con tu estilo.",
-    "bloques": [
-      [
-        "Tu trabajo",
-        [
-          "Entender qué quiere decir la marca y contarlo a tu manera.",
-          "Entregar las piezas acordadas en la fecha acordada."
-        ]
+        "Conversamos",
+        "15 minutos, con una venta simulada."
       ],
       [
-        "Hablemos claro",
-        [
-          "Es una convocatoria abierta: te escribimos cuando haya una campaña para ti.",
-          "Piezas, fechas y pago se acuerdan antes de grabar."
-        ]
+        "Empiezas",
+        "Aceptas las condiciones por escrito y recibes tu material."
       ]
     ],
-    "proceso": [
-      "Nos muestras lo que haces.",
-      "Te escribimos si hay un proyecto que encaje."
-    ],
-    "busca": "ugc influencer video fotografía tiktok instagram redes contenido"
-  },
-  {
-    "id": "talento",
-    "titulo": "Otro perfil",
-    "area": "Otras áreas",
-    "modalidad": "Sin vacante abierta",
-    "pago": "Banco de talento",
-    "resumen": "Diseño, desarrollo, redes o trade marketing: déjanos tus datos.",
-    "bloques": [
-      [
-        "Hablemos claro",
-        [
-          "Hoy no hay una vacante de tu área.",
-          "Guardamos tu perfil y lo miramos primero cuando la haya. No podemos prometerte una fecha."
-        ]
-      ]
-    ],
-    "proceso": [
-      "Nos cuentas qué haces bien.",
-      "Te escribimos si aparece algo para ti."
-    ],
-    "busca": "diseño desarrollo web trade marketing redes diseñador programador practicante"
+    "busca": "setter vendedor ventas comisión citas web páginas prospección independiente remoto freelance"
   }
 ]

@@ -8,7 +8,7 @@ Sitio estático para GitHub Pages. Sin servidor, sin dependencias y sin claves.
 | --- | --- | --- |
 | Teléfono o destino de formularios | `assets/js/config.js` | `node fuente/generar.mjs` |
 | Textos, menú o páginas | `fuente/generar.mjs` | `node fuente/generar.mjs` |
-| Abrir o cerrar una vacante | `fuente/vacantes.json` | `node fuente/generar.mjs` |
+| Abrir, cerrar o fechar un puesto | `fuente/vacantes.json` (`publicado` es la fecha real del aviso) | `node fuente/generar.mjs` |
 | Preguntas de postulación | `assets/js/trabaja.js` | nada |
 
 Los `.html` de la raíz se generan: no los edites a mano. Si cambias CSS o JS, sube el número `V` en `fuente/generar.mjs` para que los navegadores descarguen la versión nueva.
@@ -17,7 +17,7 @@ Los `.html` de la raíz se generan: no los edites a mano. Si cambias CSS o JS, s
 
 - `assets/js/escena.js`: las 48 barras del logotipo en WebGL, sin librerías. `assets/js/portada.js` cambia su formación al elegir un servicio; el scroll no interviene. Sin 3D se ven `assets/img/senal-*.webp`.
 - Las flechas izquierda y derecha recorren servicios y secciones: sirve para presentar en llamadas.
-- Los avisos de trabajo usan `trabaja.html?c=facebook`, `?c=linkedin`, etc. El canal se guarda con la postulación.
+- Los avisos de trabajo usan `trabaja.html?c=facebook`, `?c=linkedin`, etc. Agrega `#setter` al final (`trabaja.html?c=facebook#setter`) para abrir el puesto directo en el celular. El canal se guarda con la postulación.
 - Fuera de vocera.lat los formularios no guardan nada (vista previa).
 
 ## Volver atrás

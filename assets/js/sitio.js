@@ -32,7 +32,7 @@
     if (t) cab.dataset.sobre = t;
     cab.classList.toggle('solida', y > 40);
     if (porta) burb.classList.toggle('fuera', y < porta.offsetHeight * .35);
-    if (Math.abs(y - antes) > 6) { cab.classList.toggle('oculta', y > antes && y > 400 && !men.classList.contains('abierto')); antes = y; }
+    if (Math.abs(y - antes) > 6) { cab.classList.toggle('oculta', y > antes && y > 400 && !('fija' in cab.dataset) && !men.classList.contains('abierto')); antes = y; }
   };
   addEventListener('scroll', function () { if (!tic) { tic = true; requestAnimationFrame(V.tema); } }, { passive: true }); V.tema();
   cab.addEventListener('focusin', function () { cab.classList.remove('oculta'); });

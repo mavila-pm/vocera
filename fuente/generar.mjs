@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), SAL = process.env.SALIDA || raiz;
 const WA = readFileSync(join(raiz, 'assets/js/config.js'), 'utf8').match(/whatsapp: '(\d+)'/)[1], WAV = '+' + WA.replace(/^(51)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4'), CORREO = 'mavila@vocera.lat', URLB = 'https://vocera.lat/';
-const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261219b';
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261219d';
 const vac = JSON.parse(readFileSync(join(raiz, 'fuente/vacantes.json'), 'utf8'));
 const marca = '<svg viewBox="0 0 121 100" aria-hidden="true"><path d="M36 0H68L32 100H0ZM89 0H121L85 100H53Z"/></svg>';
 const redes = [['Instagram', 'https://www.instagram.com/vocera.peru'], ['TikTok', 'https://www.tiktok.com/@vocera.peru'], ['Facebook', 'https://www.facebook.com/profile.php?id=100091700103082'], ['LinkedIn', 'https://www.linkedin.com/company/vocera-peru/']];
@@ -35,7 +35,7 @@ ${[org, ...ld].map(x => `<script type="application/ld+json">${JSON.stringify(x)}
 </head>
 <body>
 <a class="salta" href="#contenido">Saltar al contenido</a>
-<header class="cab" data-sobre="${tema}">
+<header class="cab" data-sobre="${tema}"${archivo === 'trabaja.html' ? ' data-fija' : ''}>
 <a class="marca" href="index.html" aria-label="Vocera, inicio">${marca}<span>VOCERA</span></a>
 <nav id="menu" aria-label="Principal">${enlaces}<a class="btn btn--cab" href="index.html#contacto">Hablemos</a></nav>
 <button class="cab__menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
@@ -49,7 +49,7 @@ ${cuerpo}
 <p class="pie__dir"><a href="${wa('Hola, Vocera. Quiero conversar sobre mi empresa.')}" target="_blank" rel="noopener">${WAV}</a><a href="mailto:${CORREO}">${CORREO}</a></p>
 <p class="pie__redes">${redes.map(([n, h]) => `<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join('')}<span>© 2026 Vocera, Perú</span></p>
 </footer>
-<a class="burbuja" href="${wa(archivo === 'trabaja.html' ? 'Hola, Vocera. Tengo una consulta sobre las oportunidades de trabajo.' : 'Hola, Vocera. Quiero conversar sobre mi empresa.')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.100s.9 2.500 1 2.600c.1.2 1.800 2.700 4.300 3.800 1.600.7 2.200.7 3 .6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.4-.3Z"/></svg></a>
+${archivo === 'trabaja.html' ? '' : `<a class="burbuja" href="${wa('Hola, Vocera. Quiero conversar sobre mi empresa.')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.100s.9 2.500 1 2.600c.1.2 1.800 2.700 4.300 3.800 1.600.7 2.200.7 3 .6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.4-.3Z"/></svg></a>`}
 <div class="aviso" role="region" aria-label="Medición de visitas" hidden><p>¿Nos permites medir tu visita con Meta? <a href="privacidad.html#medicion">Saber más</a></p><button value="no">No</button><button value="si">Aceptar</button></div>
 ${['config', 'sitio', ...js].map(x => `<script src="assets/js/${x}.js?v=${V}"></script>`).join('\n')}
 </body>
@@ -152,19 +152,31 @@ servicio({
   pide: 'Hola, Vocera. Quiero una página web para mi empresa.'
 });
 
-/* ---------- Trabaja con nosotros ---------- */
-const areas = [...new Set(vac.map(v => v.area))], lis = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`, abiertas = vac.filter(v => v.id !== 'talento').length;
-const tramos = v => v.tramos ? `<table class="tramos"><caption>Lo que ganas por cada página de S/ 1,000</caption><thead><tr><th scope="col">Ventas en el mes</th><th scope="col">Comisión</th><th scope="col">Por venta</th></tr></thead><tbody>${v.tramos.map(t => `<tr>${t.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+/* ---------- Trabaja con nosotros: portal de empleo ---------- */
+const ico = { modo: '<path d="M4 5h16v11H4zM2 20h20"/>', zona: '<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>', pago: '<path d="M2 6h20v12H2z"/><circle cx="12" cy="12" r="3"/>' };
+const dato = (i, t) => `<span class="dato"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[i]}</svg>${t}</span>`, logo = `<span class="sello">${marca}</span>`;
+const dia = f => new Date(f + 'T12:00:00Z').toLocaleDateString('es-PE', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const fecha = v => `<time datetime="${v.publicado}" data-hace>Publicado el ${dia(v.publicado)}</time>`, lis = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`, modos = [...new Set(vac.map(v => v.modalidad))];
 pagina({
-  archivo: 'trabaja.html', titulo: 'Trabaja con nosotros: freelance de ventas | Vocera', desc: 'Oportunidades en Vocera. Buscamos freelance de ventas: consigues la cita y ganas de 20 % a 30 % por cada venta.', js: ['trabaja'],
-  cuerpo: `<section class="btop" data-tema="senal"><h1>Trabaja con nosotros.</h1>
-<div class="buscador" role="search"><div><label for="b-texto">Puesto o palabra clave</label><input id="b-texto" type="search" autocomplete="off"></div><div><label for="b-area">Área</label><select id="b-area"><option value="">Todas</option>${areas.map(a => `<option>${a}</option>`).join('')}</select></div></div></section>
-<section class="bolsa" data-tema="papel"><div class="bolsa__lista"><p class="bolsa__cuenta" role="status">${abiertas} oportunidades abiertas</p>
-${vac.map(v => `<a class="vac" href="#${v.id}" data-id="${v.id}" data-area="${v.area}" data-busca="${[v.titulo, v.area, v.modalidad, v.resumen, v.busca].join(' ')}"><strong>${v.titulo}</strong><span class="vac__pago">${v.pago}</span><span>${v.resumen}</span></a>`).join('\n')}
-<p class="bolsa__nada" hidden>No hay oportunidades con esa búsqueda. Prueba con otra palabra o <button type="button" data-postula="talento">déjanos tu perfil</button>.</p></div>
-<div class="bolsa__detalle">${vac.map(v => `<article class="ficha" id="${v.id}" tabindex="-1" aria-label="${v.titulo}"><div class="ficha__cab"><div><h2>${v.titulo}</h2><p>${v.resumen}</p><p class="ficha__meta">${v.modalidad}</p></div><button class="btn" type="button" data-postula="${v.id}">${v.id === 'talento' ? 'Dejar mi perfil' : 'Postular'}</button></div>
-${tramos(v)}<div class="ficha__cols">${v.bloques.map(([t, l]) => `<div><h3>${t}</h3>${lis(l)}</div>`).join('')}<div><h3>Cómo sigue</h3><ol>${v.proceso.map(x => `<li>${x}</li>`).join('')}</ol></div></div></article>`).join('\n')}</div></section>
-<dialog class="postula" id="postula" aria-labelledby="postula-t"><div class="postula__cab"><p class="postula__puesto"></p><button class="postula__x" type="button">Cerrar</button></div><div class="postula__avance" aria-hidden="true"></div><div class="postula__cuerpo"></div></dialog>
+  archivo: 'trabaja.html', titulo: 'Trabaja con nosotros: setter freelance de ventas | Vocera', desc: 'Buscamos setter freelance de ventas en todo el Perú. Trabajo remoto y solo por comisión: de 20 % a 30 % por cada venta, sin sueldo fijo.', js: ['trabaja'],
+  cuerpo: `<section class="portal__cab" data-tema="senal"><h1>Trabaja con nosotros</h1>
+<div class="buscador" role="search"><label class="oculto" for="b-texto">Buscar puesto o palabra clave</label><input id="b-texto" type="search" placeholder="Buscar puesto o palabra clave" autocomplete="off">${modos.length > 1 ? `<label class="oculto" for="b-modo">Modalidad</label><select id="b-modo"><option value="">Toda modalidad</option>${modos.map(a => `<option>${a}</option>`).join('')}</select>` : ''}</div></section>
+<section class="portal" data-tema="papel" aria-label="Puestos"><div class="portal__lista"><p class="portal__cuenta" role="status">${vac.length === 1 ? '1 puesto abierto' : vac.length + ' puestos abiertos'}</p>
+${vac.map(v => `<a class="puesto" href="#${v.id}" data-id="${v.id}" data-modo="${v.modalidad}" data-busca="${[v.titulo, v.modalidad, v.zona, v.pago, v.resumen, v.busca].join(' ')}">${fecha(v)}<span class="puesto__t">${logo}<span><strong>${v.titulo}</strong><span>Vocera</span></span></span><span class="puesto__r">${v.resumen}</span><span class="puesto__d">${dato('modo', v.modalidad)}${dato('zona', v.zona)}${dato('pago', v.pago)}</span></a>`).join('\n')}
+<p class="portal__nada" hidden>Ningún puesto coincide con tu búsqueda. <button type="button" class="enlace-btn" data-limpia>Ver todos</button></p>
+${vac.length === 1 ? '<p class="portal__nota">Es nuestra única búsqueda abierta por ahora.</p>' : ''}</div>
+<div class="portal__detalle">${vac.map(v => `<article class="ficha" id="${v.id}" aria-labelledby="t-${v.id}">
+<a class="ficha__volver" href="#lista">Volver a los puestos</a>
+<header class="ficha__cab"><div class="ficha__t">${logo}<div><h2 id="t-${v.id}" tabindex="-1">${v.titulo}</h2><p>Vocera, agencia de marketing. ${fecha(v)}</p></div></div><div class="ficha__accion"><p><strong>${v.gana}</strong><span>Sin sueldo fijo</span></p><button class="btn" type="button" data-postula="${v.id}">Postular</button></div></header>
+<ul class="etiquetas" aria-label="Datos clave">${v.etiquetas.map(x => `<li>${x}</li>`).join('')}</ul>
+<p class="ficha__claro"><strong>Es un trabajo freelance y solo por comisión.</strong> No hay sueldo fijo, planilla ni horario. ${v.resumen}</p>
+<div class="ficha__dos"><section><h3>Qué harás</h3>${lis(v.haras)}</section><section><h3>Qué buscamos</h3>${lis(v.buscamos)}</section></div>
+<section><h3>Cómo se paga</h3><div class="ficha__pago"><table class="tramos"><caption>Comisión por cada página de S/ 1,000</caption><thead><tr><th scope="col">Ventas en el mes</th><th scope="col">Comisión</th><th scope="col">Por venta</th></tr></thead><tbody>${v.tramos.map(t => `<tr>${t.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><div>${lis(v.cobro)}</div></div><p class="ficha__ej">${v.ejemplo}</p></section>
+<section><h3>Cómo es el proceso</h3><ol class="proceso">${v.proceso.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ol></section>
+<section class="ficha__priv"><h3>Qué hacemos con tus datos</h3><p>Vocera usa tu nombre, WhatsApp, ciudad, experiencia y el canal por el que llegaste solo para evaluar tu postulación y contactarte. No los vendemos. Puedes pedir que los corrijamos o eliminemos en <a href="mailto:${CORREO}">${CORREO}</a>. <a href="privacidad.html#postulantes">Leer la política de privacidad</a></p></section>
+</article>`).join('\n')}</div></section>
+<div class="postbar" hidden><p><strong>${vac[0].gana}</strong><span>Sin sueldo fijo</span></p><button class="btn" type="button" data-postula="${vac[0].id}">Postular</button></div>
+<dialog class="postula" id="postula" aria-labelledby="postula-t"><div class="postula__cab">${logo}<p><strong class="postula__puesto"></strong><span>Vocera</span></p><button class="postula__x" type="button">Cerrar</button></div><div class="postula__avance"><p></p><div role="progressbar" aria-label="Avance de la postulación" aria-valuemin="0"><i></i></div></div><div class="postula__cuerpo"></div></dialog>
 <noscript><p class="sinjs">Para postular, escríbenos por WhatsApp al ${WAV}.</p></noscript>`
 });
 
@@ -173,7 +185,7 @@ pagina({
   archivo: 'privacidad.html', titulo: 'Política de privacidad | Vocera', desc: 'Cómo usa Vocera los datos que dejas en esta web.', tema: 'papel',
   cuerpo: `<section class="legal" data-tema="papel"><h1>Política de privacidad</h1><p>Actualizada el 19 de diciembre de 2026.</p>
 <h2>Quién usa tus datos</h2><p>Vocera, agencia de marketing en Perú. Para cualquier pedido sobre tus datos, escribe a <a href="mailto:${CORREO}">${CORREO}</a>.</p>
-<h2>Qué datos pedimos y para qué</h2><ul><li><strong>Consultas de empresas:</strong> empresa, correo, WhatsApp, objetivo y mensaje, para responderte y preparar una propuesta.</li><li><strong>Postulaciones:</strong> nombre, WhatsApp, ciudad, experiencia, enlaces que compartas y el canal por el que llegaste, para evaluar tu perfil y contactarte.</li></ul><p>No vendemos tus datos ni los usamos para otro fin sin pedirte permiso.</p>
+<h2>Qué datos pedimos y para qué</h2><ul><li><strong>Consultas de empresas:</strong> empresa, correo, WhatsApp, objetivo y mensaje, para responderte y preparar una propuesta.</li><li id="postulantes"><strong>Postulaciones:</strong> nombre, WhatsApp, ciudad, experiencia, enlaces que compartas y el canal por el que llegaste, para evaluar tu perfil y contactarte.</li></ul><p>No vendemos tus datos ni los usamos para otro fin sin pedirte permiso.</p>
 <h2>Dónde se guardan</h2><p>Los formularios se guardan en hojas de cálculo de Google con acceso restringido al equipo de Vocera. Si continúas por WhatsApp, también se aplica la política de ese servicio. Estos proveedores pueden procesar los datos fuera del Perú.</p>
 <h2>Cuánto tiempo</h2><p>Conservamos consultas y postulaciones hasta 12 meses, salvo que empecemos a trabajar contigo o nos pidas eliminarlas antes.</p>
 <h2 id="medicion">Medición de visitas</h2><p>Solo si lo aceptas, usamos el píxel de Meta para saber qué anuncios y páginas generan consultas. <button type="button" class="enlace-btn" onclick="try{localStorage.removeItem('vocera-medicion')}catch(e){}document.querySelector('.aviso').hidden=false">Cambiar mi decisión</button></p>
