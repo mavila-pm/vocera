@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), SAL = process.env.SALIDA || raiz;
 const WA = readFileSync(join(raiz, 'assets/js/config.js'), 'utf8').match(/whatsapp: '(\d+)'/)[1], WAV = '+' + WA.replace(/^(51)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4'), CORREO = 'mavila@vocera.lat', URLB = 'https://vocera.lat/';
-const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261219d';
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261219e';
 const vac = JSON.parse(readFileSync(join(raiz, 'fuente/vacantes.json'), 'utf8'));
 const marca = '<svg viewBox="0 0 121 100" aria-hidden="true"><path d="M36 0H68L32 100H0ZM89 0H121L85 100H53Z"/></svg>';
 const redes = [['Instagram', 'https://www.instagram.com/vocera.peru'], ['TikTok', 'https://www.tiktok.com/@vocera.peru'], ['Facebook', 'https://www.facebook.com/profile.php?id=100091700103082'], ['LinkedIn', 'https://www.linkedin.com/company/vocera-peru/']];
@@ -22,6 +22,7 @@ function pagina({ archivo, titulo, desc, cuerpo, js = [], ld = [], indexa = true
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${desc}">
 ${indexa ? `<link rel="canonical" href="${u}">` : '<meta name="robots" content="noindex">'}
+<script>document.documentElement.className='js'</script>
 <meta name="theme-color" content="#1F4BD8">
 <meta name="facebook-domain-verification" content="slpookir15smqrfronl8h87bgja7x6">
 <link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -165,7 +166,7 @@ pagina({
 ${vac.map(v => `<a class="puesto" href="#${v.id}" data-id="${v.id}" data-modo="${v.modalidad}" data-busca="${[v.titulo, v.modalidad, v.zona, v.pago, v.resumen, v.busca].join(' ')}">${fecha(v)}<span class="puesto__t">${logo}<span><strong>${v.titulo}</strong><span>Vocera</span></span></span><span class="puesto__r">${v.resumen}</span><span class="puesto__d">${dato('modo', v.modalidad)}${dato('zona', v.zona)}${dato('pago', v.pago)}</span></a>`).join('\n')}
 <p class="portal__nada" hidden>Ningún puesto coincide con tu búsqueda. <button type="button" class="enlace-btn" data-limpia>Ver todos</button></p>
 ${vac.length === 1 ? '<p class="portal__nota">Es nuestra única búsqueda abierta por ahora.</p>' : ''}</div>
-<div class="portal__detalle">${vac.map(v => `<article class="ficha" id="${v.id}" aria-labelledby="t-${v.id}">
+<div class="portal__detalle">${vac.map((v, n) => `<article class="ficha${n ? '' : ' activa'}" id="${v.id}" aria-labelledby="t-${v.id}">
 <a class="ficha__volver" href="#lista">Volver a los puestos</a>
 <header class="ficha__cab"><div class="ficha__t">${logo}<div><h2 id="t-${v.id}" tabindex="-1">${v.titulo}</h2><p>Vocera, agencia de marketing. ${fecha(v)}</p></div></div><div class="ficha__accion"><p><strong>${v.gana}</strong><span>Sin sueldo fijo</span></p><button class="btn" type="button" data-postula="${v.id}">Postular</button></div></header>
 <ul class="etiquetas" aria-label="Datos clave">${v.etiquetas.map(x => `<li>${x}</li>`).join('')}</ul>
