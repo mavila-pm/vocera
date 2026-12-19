@@ -28,7 +28,7 @@ p{text-wrap:pretty}a{color:inherit}img,svg,canvas{display:block;max-width:100%}b
 .marca{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-weight:700;font-stretch:125%;letter-spacing:.2em;font-size:15px}.marca svg{height:20px;width:auto;fill:currentColor}
 #menu{display:flex;align-items:center;gap:clamp(16px,2.1vw,32px);font-size:15px;font-weight:560}
 #menu a:not(.btn){text-decoration:none;min-height:44px;display:flex;align-items:center;background:linear-gradient(currentColor,currentColor) 0 78%/0 2px no-repeat;transition:background-size .3s var(--sale)}#menu a:not(.btn):hover,#menu a[aria-current]{background-size:100% 2px}
-.btn--cab{min-height:44px;padding:0 20px;background:none;border-color:currentColor;color:inherit}.cab__menu{display:none}
+.btn--cab{min-height:44px;padding:0 20px;background:none;border-color:currentColor;color:inherit}.cab[data-sobre=senal] .btn--cab,.cab[data-sobre=tinta] .btn--cab{color:var(--blanco)}.btn--cab:hover{color:var(--blanco)}.cab__menu{display:none}
 
 /* Recorrido. Sin 3D: bloques con imagen fija. Con .viva: escenario único gobernado por el scroll */
 .cap{position:relative;background:var(--f);min-height:88vh;display:grid;grid-template-columns:5fr 6fr;align-items:center;gap:4vw;padding:110px var(--m) 70px;overflow:hidden}
