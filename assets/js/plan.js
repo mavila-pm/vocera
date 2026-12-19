@@ -17,7 +17,9 @@
   };
   function marcados(n) { return [].map.call(r.querySelectorAll('[name="' + n + '"]:checked'), function (x) { return x.value; }); }
   function fila(a, b, c) { var d = document.createElement('p'), k = a + b; d.className = 'fila' + (c || '') + (antes[k] ? '' : ' nueva'); [a, b].forEach(function (x) { var s = document.createElement('span'); s.textContent = x; d.append(s); }); ahora[k] = 1; return d; }
-  var ahora = {};
+  var ahora = {}, pedido = null, enviado = '';
+  /* Guarda el pedido sin datos personales cuando la persona pasa a WhatsApp */
+  env.addEventListener('click', function () { var k = JSON.stringify(pedido); if (!pedido || k === enviado) return; enviado = k; if (window.VOCERA.produccion && navigator.sendBeacon) navigator.sendBeacon(window.VOCERA.api, k); });
   r.addEventListener('change', function () {
     var o = marcados('objetivo')[0], ca = marcados('canal'), fa = marcados('falta'), s = { w: 0, c: 0, p: 0, m: .5 }, hay = o || ca.length || fa.length;
     if (!hay) { lin.replaceChildren(vacio); env.hidden = true; antes = {}; return; }
@@ -26,6 +28,7 @@
     if (o) l.push(fila('Quiero', o)); if (ca.length) l.push(fila('Me compran por', ca.join(', '))); if (fa.length) l.push(fila('Me falta', fa.join(', ')));
     l.push(fila('Empezar por', F[or[0]][0], ' fila--total')); l.push(fila('', F[or[0]][1], ' fila--nota')); if (s[or[1]] >= 1) l.push(fila('Después', F[or[1]][0]));
     lin.replaceChildren.apply(lin, l); antes = ahora; env.hidden = false;
+    pedido = { tipo: 'pedido', sitio: '', canal: window.VOCERA.canal, objetivo: o || '', canales: ca.join(', '), falta: fa.join(', '), empezar: F[or[0]][0] };
     env.href = window.VOCERA.wa('Hola, Vocera. Este es mi pedido:\n' + (o ? '\nQuiero: ' + o : '') + (ca.length ? '\nMe compran por: ' + ca.join(', ') : '') + (fa.length ? '\nMe falta: ' + fa.join(', ') : '') + '\nEmpezar por: ' + F[or[0]][0] + '\n\n¿Conversamos?');
   });
 })();

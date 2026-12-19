@@ -6,7 +6,7 @@
   V.wa = function (t) { return 'https://wa.me/' + V.whatsapp + '?text=' + encodeURIComponent(t); };
   V.evento = function (n, p) { try { if (window.fbq) window.fbq('track', n, p || {}); } catch (e) { /* medición bloqueada */ } };
 
-  /* Envía a Google Sheets. Resuelve 'guardado', 'previa' (fuera de vocera.lat no se guarda nada) o rechaza. */
+  /* Envía a la base de datos. Resuelve 'guardado', 'previa' (fuera de vocera.lat no se guarda nada) o rechaza. */
   V.enviar = function (url, datos) {
     if (!V.produccion) return Promise.resolve('previa');
     var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 20000);
@@ -15,6 +15,9 @@
       .then(function (r) { if (!r || !r.success) throw new Error('rechazado'); return 'guardado'; })
       .finally(function () { clearTimeout(t); });
   };
+
+  /* Canal de origen: el enlace de cada publicación lleva ?c=facebook, ?c=linkedin, etc. */
+  V.canal = (/[?&]c=([\w-]{1,30})/.exec(location.search) || [])[1] || ''; try { V.canal = V.canal || sessionStorage.getItem('vocera-canal') || 'web'; sessionStorage.setItem('vocera-canal', V.canal); } catch (e) { V.canal = V.canal || 'web'; }
 
   /* Menú */
   var cab = q('.cab'), men = q('#menu'), bot = q('.cab__menu');
@@ -76,8 +79,9 @@
     var b = q('[type=submit]', f), extra = [val('telefono') && 'WhatsApp: ' + val('telefono'), val('reunion') && 'Reunión: ' + val('reunion')].filter(Boolean).join(' | ');
     var txt = 'Hola, Vocera. Quiero conversar sobre mi empresa.\n\nEmpresa: ' + val('marca') + (val('objetivo') ? '\nObjetivo: ' + val('objetivo') : '') + (val('web') ? '\nWeb o redes: ' + val('web') : '') + (val('reunion') ? '\nReunión: ' + val('reunion') : '') + '\nCorreo: ' + val('email') + (val('mensaje') ? '\n\n' + val('mensaje') : '');
     b.disabled = true; b.textContent = 'Enviando…';
-    V.enviar(V.consultas, { formType: 'marca', marca: val('marca'), sector: '', web: val('web'), objetivo: val('objetivo'), publico: '', email: val('email'), mensaje: [extra, val('mensaje')].filter(Boolean).join(' | ') })
-      .then(function (r) { V.evento('Lead', { content_name: 'contacto' }); fin(r === 'previa' ? 'Vista previa: tus datos no se guardaron. En vocera.lat sí llegarán a la hoja.' : 'Recibimos tu consulta.', 'Para avanzar más rápido, envíanos el mismo resumen por WhatsApp.'); },
+    V.enviar(V.api, { tipo: 'consulta', sitio: '', canal: V.canal, marca: val('marca'), email: val('email'), telefono: val('telefono'), web: val('web'), objetivo: val('objetivo'), reunion: val('reunion'), mensaje: val('mensaje'), acepto: true })
+      .catch(function () { return V.enviar(V.reserva, { formType: 'marca', marca: val('marca'), sector: '', web: val('web'), objetivo: val('objetivo'), publico: '', email: val('email'), mensaje: [extra, val('mensaje')].filter(Boolean).join(' | ') }); })
+      .then(function (r) { V.evento('Lead', { content_name: 'contacto' }); fin(r === 'previa' ? 'Vista previa: tus datos no se guardaron. En vocera.lat sí se guardan.' : 'Recibimos tu consulta.', 'Para avanzar más rápido, envíanos el mismo resumen por WhatsApp.'); },
         function () { fin('No pudimos guardar tu consulta.', 'Envíanosla por WhatsApp: ya está redactada.'); });
     function fin(a, c) { var p = q('#fin-contacto'); q('h3', p).textContent = a; q('p', p).textContent = c; q('a', p).href = V.wa(txt); f.hidden = true; p.hidden = false; p.focus(); b.disabled = false; b.textContent = 'Pedir reunión'; }
   });

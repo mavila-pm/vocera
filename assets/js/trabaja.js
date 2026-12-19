@@ -54,9 +54,6 @@
         { n: 'acepto', tipo: 'acepto', t: 'Soy mayor de 18 años y acepto que Vocera use estos datos solo para evaluar mi postulación y contactarme.' }] }] }
   };
 
-  /* Canal de origen: el enlace de cada publicación lleva ?c=facebook, ?c=linkedin, etc. */
-  var canal = (/[?&]c=([\w-]{1,30})/.exec(location.search) || [])[1] || ''; try { canal = canal || sessionStorage.getItem('vocera-canal') || 'web'; sessionStorage.setItem('vocera-canal', canal); } catch (e) { canal = canal || 'web'; }
-
   /* ---------- Ventana de postulación ---------- */
   var dlg = q('#postula'), cuerpo = q('.postula__cuerpo', dlg), actual, paso, datos, guardado = {};
   function el(t, a, h) { var e = d.createElement(t); Object.keys(a || {}).forEach(function (k) { if (k === 'class') e.className = a[k]; else e.setAttribute(k, a[k]); }); [].concat(h || []).forEach(function (x) { e.append(x); }); return e; }
@@ -104,12 +101,11 @@
   }
   function envia(b) {
     var porWa = V.wa(resumen());
-    if (!V.postulaciones) return cierre('Te falta un paso.', 'Envíanos tu postulación por WhatsApp: ya está redactada.', porWa, 'Enviar por WhatsApp');
-    var t = b.textContent; b.disabled = true; b.textContent = 'Enviando…'; var env = { tipo: 'ventas', sitio: '', canal: canal }; Object.keys(datos).forEach(function (k) { env[k] = Array.isArray(datos[k]) ? datos[k].join(', ') : datos[k]; });
-    V.enviar(V.postulaciones, env).then(function (r) {
+    var t = b.textContent; b.disabled = true; b.textContent = 'Enviando…'; var env = { tipo: 'postulacion', sitio: '', canal: V.canal }; Object.keys(datos).forEach(function (k) { env[k] = Array.isArray(datos[k]) ? datos[k].join(', ') : datos[k]; });
+    V.enviar(V.api, env).then(function (r) {
       V.evento('SubmitApplication', { content_name: actual }); guardado[actual] = null;
       cierre(r === 'previa' ? 'Vista previa: no se guardó nada.' : 'Recibimos tu postulación.', 'Si encajas, te escribimos por WhatsApp en un máximo de 48 horas. Después conversamos 15 minutos.');
-    }, function () { b.disabled = false; b.textContent = t; var e = q('.postula__falla', cuerpo) || el('p', { class: 'postula__falla', role: 'alert' }); e.textContent = 'No se pudo enviar. Lo que escribiste sigue aquí: revisa tu conexión y vuelve a intentarlo.'; b.parentNode.before(e); });
+    }, function () { b.disabled = false; b.textContent = t; var e = q('.postula__falla', cuerpo) || el('p', { class: 'postula__falla', role: 'alert' }); e.replaceChildren('No se pudo enviar. Vuelve a intentarlo o ', el('a', { href: porWa, target: '_blank', rel: 'noopener' }, 'envíala por WhatsApp'), '.'); b.parentNode.before(e); });
   }
   function cierre(t, p, url, boton) {
     q('.postula__avance', dlg).hidden = true; var c = el('div', { class: 'postula__fin' }, [el('h2', { tabindex: '-1', id: 'postula-t' }, t), el('p', {}, p)]);

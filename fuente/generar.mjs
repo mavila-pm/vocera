@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), SAL = process.env.SALIDA || raiz;
 const WA = readFileSync(join(raiz, 'assets/js/config.js'), 'utf8').match(/whatsapp: '(\d+)'/)[1], WAV = '+' + WA.replace(/^(51)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4'), CORREO = 'mavila@vocera.lat', URLB = 'https://vocera.lat/';
-const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261219g';
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261219h';
 const vac = JSON.parse(readFileSync(join(raiz, 'fuente/vacantes.json'), 'utf8'));
 const marca = '<svg viewBox="0 0 121 100" aria-hidden="true"><path d="M36 0H68L32 100H0ZM89 0H121L85 100H53Z"/></svg>';
 const redes = [['Instagram', 'https://www.instagram.com/vocera.peru'], ['TikTok', 'https://www.tiktok.com/@vocera.peru'], ['Facebook', 'https://www.facebook.com/profile.php?id=100091700103082'], ['LinkedIn', 'https://www.linkedin.com/company/vocera-peru/']];
@@ -186,9 +186,9 @@ pagina({
   archivo: 'privacidad.html', titulo: 'Política de privacidad | Vocera', desc: 'Cómo usa Vocera los datos que dejas en esta web.', tema: 'papel',
   cuerpo: `<section class="legal" data-tema="papel"><h1>Política de privacidad</h1><p>Actualizada el 19 de diciembre de 2026.</p>
 <h2>Quién usa tus datos</h2><p>Vocera, agencia de marketing en Perú. Para cualquier pedido sobre tus datos, escribe a <a href="mailto:${CORREO}">${CORREO}</a>.</p>
-<h2>Qué datos pedimos y para qué</h2><ul><li><strong>Consultas de empresas:</strong> empresa, correo, WhatsApp, objetivo y mensaje, para responderte y preparar una propuesta.</li><li id="postulantes"><strong>Postulaciones:</strong> nombre, WhatsApp, ciudad, experiencia, enlaces que compartas y el canal por el que llegaste, para evaluar tu perfil y contactarte.</li></ul><p>No vendemos tus datos ni los usamos para otro fin sin pedirte permiso.</p>
-<h2>Dónde se guardan</h2><p>Los formularios se guardan en hojas de cálculo de Google con acceso restringido al equipo de Vocera. Si continúas por WhatsApp, también se aplica la política de ese servicio. Estos proveedores pueden procesar los datos fuera del Perú.</p>
-<h2>Cuánto tiempo</h2><p>Conservamos consultas y postulaciones hasta 12 meses, salvo que empecemos a trabajar contigo o nos pidas eliminarlas antes.</p>
+<h2>Qué datos pedimos y para qué</h2><ul><li><strong>Consultas de empresas:</strong> empresa, correo, WhatsApp, objetivo y mensaje, para responderte y preparar una propuesta.</li><li id="postulantes"><strong>Postulaciones:</strong> nombre, WhatsApp, ciudad, experiencia, enlaces que compartas y el canal por el que llegaste, para evaluar tu perfil y contactarte.</li><li><strong>Arma tu pedido:</strong> lo que marcas, sin tu nombre ni tu teléfono, para saber qué necesitan las empresas.</li></ul><p>No vendemos tus datos ni los usamos para otro fin sin pedirte permiso.</p>
+<h2>Dónde se guardan</h2><p>Los formularios se guardan en una base de datos propia, en un servidor de Namecheap, con acceso restringido al equipo de Vocera. Si ese servidor no responde, las consultas de empresas se guardan en una hoja de cálculo de Google. Si continúas por WhatsApp, también se aplica la política de ese servicio. Estos proveedores pueden procesar los datos fuera del Perú.</p>
+<h2>Cuánto tiempo</h2><p>Conservamos consultas y postulaciones hasta 12 meses, salvo que empecemos a trabajar contigo o nos pidas eliminarlas antes. Las copias de seguridad se borran a los 14 días.</p>
 <h2 id="medicion">Medición de visitas</h2><p>Solo si lo aceptas, usamos el píxel de Meta para saber qué anuncios y páginas generan consultas. <button type="button" class="enlace-btn" onclick="try{localStorage.removeItem('vocera-medicion')}catch(e){}document.querySelector('.aviso').hidden=false">Cambiar mi decisión</button></p>
 <h2>Tus derechos</h2><p>Puedes pedir acceso, rectificación, cancelación u oposición sobre tus datos, y retirar tu autorización, escribiendo al correo indicado. Si no quedas conforme, puedes acudir a la Autoridad Nacional de Protección de Datos Personales.</p></section>`
 });

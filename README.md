@@ -31,3 +31,6 @@ Los `.html` de la raíz se generan: no los edites a mano. Si cambias CSS o JS, s
 | `assets/fonts/archivo.woff2` | Archivo, Omnibus-Type | SIL Open Font License 1.1 |
 
 Las ilustraciones son propias y salen del logotipo. No hay fotos de stock.
+
+## Base de datos
+Los formularios se guardan en `datos.vocera.lat` (hosting Stellar Plus, PHP y SQLite). El código está en la rama `servidor`; la base, en `~/vocera-privado` del hosting, nunca en este repositorio. Si la base no responde, las consultas van a la hoja de Google de reserva y las postulaciones ofrecen WhatsApp.
