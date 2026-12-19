@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), SAL = process.env.SALIDA || raiz;
 const WA = readFileSync(join(raiz, 'assets/js/config.js'), 'utf8').match(/whatsapp: '(\d+)'/)[1], WAV = '+' + WA.replace(/^(51)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4'), CORREO = 'mavila@vocera.lat', URLB = 'https://vocera.lat/';
-const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261219f';
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261219g';
 const vac = JSON.parse(readFileSync(join(raiz, 'fuente/vacantes.json'), 'utf8'));
 const marca = '<svg viewBox="0 0 121 100" aria-hidden="true"><path d="M36 0H68L32 100H0ZM89 0H121L85 100H53Z"/></svg>';
 const redes = [['Instagram', 'https://www.instagram.com/vocera.peru'], ['TikTok', 'https://www.tiktok.com/@vocera.peru'], ['Facebook', 'https://www.facebook.com/profile.php?id=100091700103082'], ['LinkedIn', 'https://www.linkedin.com/company/vocera-peru/']];

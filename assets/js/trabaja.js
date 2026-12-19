@@ -108,7 +108,7 @@
     var t = b.textContent; b.disabled = true; b.textContent = 'Enviando…'; var env = { tipo: 'ventas', sitio: '', canal: canal }; Object.keys(datos).forEach(function (k) { env[k] = Array.isArray(datos[k]) ? datos[k].join(', ') : datos[k]; });
     V.enviar(V.postulaciones, env).then(function (r) {
       V.evento('SubmitApplication', { content_name: actual }); guardado[actual] = null;
-      cierre(r === 'previa' ? 'Vista previa: no se guardó nada.' : 'Recibimos tu postulación.', 'Si encajas, te escribimos por WhatsApp en un máximo de 48 horas. Ve pensando en tu mejor venta: te pediremos un audio de 60 segundos.');
+      cierre(r === 'previa' ? 'Vista previa: no se guardó nada.' : 'Recibimos tu postulación.', 'Si encajas, te escribimos por WhatsApp en un máximo de 48 horas. Después conversamos 15 minutos.');
     }, function () { b.disabled = false; b.textContent = t; var e = q('.postula__falla', cuerpo) || el('p', { class: 'postula__falla', role: 'alert' }); e.textContent = 'No se pudo enviar. Lo que escribiste sigue aquí: revisa tu conexión y vuelve a intentarlo.'; b.parentNode.before(e); });
   }
   function cierre(t, p, url, boton) {
