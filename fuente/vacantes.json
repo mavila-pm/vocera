@@ -1,0 +1,34 @@
+[
+  {
+    "id": "setter", "titulo": "Setter comercial de páginas web", "area": "Ventas", "modalidad": "A distancia, Perú", "pago": "20 % a 30 % por venta",
+    "resumen": "Consigue reuniones con negocios que necesitan una web. Nosotros presentamos, cerramos y la hacemos.",
+    "datos": [["Ganas", "S/ 200 a S/ 300 por venta"], ["Bonos de arranque", "Hasta S/ 250"], ["Pago", "Comisión base en 24 horas desde el adelanto del cliente"], ["Horario", "Libre y sin exclusividad"]],
+    "bloques": [
+      ["Qué harás", ["Contactar negocios a los que una web les traería más clientes.", "Detectar si hay interés real y agendar la reunión.", "Entregarnos la información básica del negocio. Desde ahí, Jhostin y Mauro presentan, cierran y hacen la página."]],
+      ["Encajas si", ["Has vendido o sabes convencer, y puedes contarlo con un ejemplo.", "Hablas claro por teléfono y por WhatsApp.", "Eres constante sin que nadie te persiga."]],
+      ["Lo que debes saber", ["Es un trabajo independiente, 100 % por comisión y sin sueldo fijo.", "Solo se paga por venta concretada, no por reunión.", "No pagas nada para empezar."]]
+    ],
+    "proceso": ["Postulas aquí en unos 4 minutos.", "Nos envías un audio de 60 segundos con tu mejor venta.", "Si encajas, conversamos y empiezas."],
+    "busca": "vendedor ventas comisión web páginas llamadas prospección independiente remoto"
+  },
+  {
+    "id": "creador", "titulo": "Creador de contenido", "area": "Contenido", "modalidad": "Por proyecto", "pago": "Según proyecto",
+    "resumen": "Crea videos y fotos para marcas que encajen con tu estilo. Te convocamos cuando hay campaña.",
+    "datos": [["Pago", "Se acuerda por proyecto"], ["Dónde", "Según la campaña"]],
+    "bloques": [
+      ["Qué harás", ["Entender el mensaje de la marca y contarlo a tu manera.", "Producir las piezas acordadas y cumplir las fechas."]],
+      ["Encajas si", ["Comunicas con claridad y tienes criterio propio.", "Cuidas la imagen, el sonido y los tiempos."]],
+      ["Lo que debes saber", ["Es una convocatoria abierta: guardamos tu perfil y te escribimos cuando haya una campaña para ti."]]
+    ],
+    "proceso": ["Nos dejas tu perfil y una pieza tuya.", "Te escribimos si hay un proyecto que encaje.", "Acordamos piezas, fechas y pago antes de empezar."],
+    "busca": "ugc influencer video fotografía tiktok instagram redes"
+  },
+  {
+    "id": "talento", "titulo": "¿No ves tu puesto?", "area": "Otras áreas", "modalidad": "Banco de talento", "pago": "Sin vacante abierta",
+    "resumen": "Déjanos tu perfil de diseño, contenido, desarrollo o trade marketing para próximos proyectos.",
+    "datos": [["Estado", "No es una vacante: es nuestro banco de talento"]],
+    "bloques": [["Cómo funciona", ["Guardamos tu perfil y lo revisamos primero cuando aparece un proyecto de tu área.", "No prometemos una fecha ni un puesto."]]],
+    "proceso": ["Nos cuentas qué sabes hacer.", "Te escribimos si surge algo para ti."],
+    "busca": "diseño desarrollo web trade marketing redes diseñador programador practicante"
+  }
+]
