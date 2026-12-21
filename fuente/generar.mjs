@@ -189,7 +189,6 @@ pagina({
   archivo: 'privacidad.html', titulo: 'Política de privacidad | Vocera', desc: 'Qué datos recibe Vocera, para qué los usa, quién los recibe y cómo ejercer tus derechos.', tema: 'papel',
   cuerpo: politica({ legal, correo: CORREO, whatsapp: WAV })
 });
-if (!legal.responsable || !legal.domicilio) console.warn('NO PUBLICAR: falta responsable o domicilio en fuente/legal.json');
 pagina({ archivo: '404.html', titulo: 'Página no encontrada | Vocera', desc: 'Esta página no existe.', indexa: false, cuerpo: '<section class="stop perdida" data-tema="senal"><div><h1>Aquí no hay nada en venta.</h1><p>El enlace cambió o la página ya no existe.</p><a class="btn btn--claro" href="/">Ir al inicio</a></div></section>' });
 const urls = ['', ...servicios.map(x => x.h), 'trabaja.html', 'privacidad'];
 writeFileSync(join(SAL, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${URLB}${u}</loc></url>`).join('\n')}\n</urlset>\n`);

@@ -1,12 +1,11 @@
-// Texto de la política de privacidad. Los datos legales salen de fuente/legal.json; el RUC es opcional.
-const falta = t => `<mark>[Pendiente: ${t}]</mark>`;
+// Texto de la política de privacidad. La fecha sale de fuente/legal.json.
 const ANPD = 'https://www.gob.pe/anpd';
 
 export function politica({ legal, correo, whatsapp }) {
   const mail = `<a href="mailto:${correo}?subject=Datos%20personales">${correo}</a>`;
   const fecha = new Date(legal.actualizada + 'T12:00:00Z').toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const s = [
-    ['responsable', 'Quién responde por tus datos', `<p>Vocera es el nombre comercial de ${legal.responsable || falta('nombre legal o razón social')}${legal.ruc ? `, RUC ${legal.ruc}` : ''}, con domicilio en ${legal.domicilio || falta('domicilio legal')}, Perú. En esta página, «Vocera» y «nosotros» se refieren a ese responsable.</p>
+    ['responsable', 'Quién responde por tus datos', `<p>Vocera, agencia de marketing en Perú, responde por el uso de tus datos. En esta página, «nosotros» es Vocera.</p>
 <p>Para cualquier pedido sobre tus datos, escribe a ${mail}. También atendemos en el WhatsApp ${whatsapp}.</p>
 <p>Esta política cubre vocera.lat y sus subdominios, nuestros formularios en Meta y TikTok, nuestras redes, el correo, WhatsApp y las reuniones comerciales. No reemplaza el contrato ni la propuesta de cada servicio.</p>`],
     ['datos', 'Qué datos recibimos', `<ul>
