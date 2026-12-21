@@ -9,6 +9,7 @@ Sitio estático para GitHub Pages. Sin servidor, sin dependencias y sin claves.
 | Teléfono o destino de formularios | `assets/js/config.js` | `node fuente/generar.mjs` |
 | Textos, menú o páginas | `fuente/generar.mjs` | `node fuente/generar.mjs` |
 | Abrir, cerrar o fechar un puesto | `fuente/vacantes.json` (`publicado` es la fecha real del aviso) | `node fuente/generar.mjs` |
+| Política de privacidad | `fuente/privacidad.mjs` y `fuente/legal.json`; si cambia la fecha, cambia también `politica` en `assets/js/config.js` | `node fuente/generar.mjs` |
 | Preguntas de postulación | `assets/js/trabaja.js` | nada |
 
 Los `.html` de la raíz se generan: no los edites a mano. Si cambias CSS o JS, sube el número `V` en `fuente/generar.mjs` para que los navegadores descarguen la versión nueva.

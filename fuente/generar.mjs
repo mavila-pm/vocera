@@ -2,17 +2,19 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { politica } from './privacidad.mjs';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), SAL = process.env.SALIDA || raiz;
 const WA = readFileSync(join(raiz, 'assets/js/config.js'), 'utf8').match(/whatsapp: '(\d+)'/)[1], WAV = '+' + WA.replace(/^(51)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4'), CORREO = 'mavila@vocera.lat', URLB = 'https://vocera.lat/';
-const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261219h';
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261221a';
 const vac = JSON.parse(readFileSync(join(raiz, 'fuente/vacantes.json'), 'utf8'));
+const legal = JSON.parse(readFileSync(join(raiz, 'fuente/legal.json'), 'utf8'));
 const marca = '<svg viewBox="0 0 121 100" aria-hidden="true"><path d="M36 0H68L32 100H0ZM89 0H121L85 100H53Z"/></svg>';
 const redes = [['Instagram', 'https://www.instagram.com/vocera.peru'], ['TikTok', 'https://www.tiktok.com/@vocera.peru'], ['Facebook', 'https://www.facebook.com/profile.php?id=100091700103082'], ['LinkedIn', 'https://www.linkedin.com/company/vocera-peru/']];
 const menu = [['marketing.html', 'Marketing'], ['trade-marketing.html', 'Trade marketing'], ['creatividad.html', 'Creatividad'], ['tecnologia.html', 'Tecnología'], ['trabaja.html', 'Trabaja con nosotros']];
 const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Vocera', url: URLB, logo: URLB + 'assets/favicon-512x512.png', slogan: 'Conectar para crecer', email: CORREO, telephone: WAV, areaServed: { '@type': 'Country', name: 'Perú' }, sameAs: redes.map(r => r[1]) };
 
 function pagina({ archivo, titulo, desc, cuerpo, js = [], ld = [], indexa = true, tema = 'senal' }) {
-  const u = URLB + (archivo === 'index.html' ? '' : archivo), act = h => h === archivo ? ' aria-current="page"' : '';
+  const u = URLB + (archivo === 'index.html' ? '' : archivo === 'privacidad.html' ? 'privacidad' : archivo), act = h => h === archivo ? ' aria-current="page"' : '';
   const enlaces = menu.map(([h, t]) => `<a href="${h}"${act(h)}>${t}</a>`).join('');
   const html = `<!DOCTYPE html>
 <html lang="es-PE">
@@ -46,12 +48,12 @@ ${cuerpo}
 </main>
 <footer class="pie" data-tema="tinta">
 <p class="pie__lema">${marca}Conectar para crecer.</p>
-<nav aria-label="Pie">${menu.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="privacidad.html">Privacidad</a></nav>
+<nav aria-label="Pie">${menu.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="/privacidad">Política de privacidad</a></nav>
 <p class="pie__dir"><a href="${wa('Hola, Vocera. Quiero conversar sobre mi empresa.')}" target="_blank" rel="noopener">${WAV}</a><a href="mailto:${CORREO}">${CORREO}</a></p>
 <p class="pie__redes">${redes.map(([n, h]) => `<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join('')}<span>© 2026 Vocera, Perú</span></p>
 </footer>
 ${archivo === 'trabaja.html' ? '' : `<a class="burbuja" href="${wa('Hola, Vocera. Quiero conversar sobre mi empresa.')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.100s.9 2.500 1 2.600c.1.2 1.800 2.700 4.300 3.800 1.600.7 2.200.7 3 .6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.4-.3Z"/></svg></a>`}
-<div class="aviso" role="region" aria-label="Medición de visitas" hidden><p>¿Nos permites medir tu visita con Meta? <a href="privacidad.html#medicion">Saber más</a></p><button value="no">No</button><button value="si">Aceptar</button></div>
+<div class="aviso" role="region" aria-label="Medición de visitas" hidden><p>¿Nos permites medir tu visita con Meta? <a href="/privacidad#medicion">Saber más</a></p><button value="no">No</button><button value="si">Aceptar</button></div>
 ${['config', 'sitio', ...js].map(x => `<script src="assets/js/${x}.js?v=${V}"></script>`).join('\n')}
 </body>
 </html>
@@ -80,7 +82,8 @@ const contacto = `<section class="contacto" id="contacto" data-tema="papel">
 <div class="campo"><label for="c-web">Web o redes</label><input id="c-web" name="web" maxlength="200"></div>
 <div class="campo ancho"><label for="c-mensaje">Mensaje</label><textarea id="c-mensaje" name="mensaje" rows="3" maxlength="1500"></textarea></div></div></details>
 <div class="trampa" aria-hidden="true"><label>No llenar<input name="sitio" tabindex="-1" autocomplete="off"></label></div>
-<div class="campo acepto"><label><input type="checkbox" name="acepto" id="c-acepto" aria-describedby="c-acepto-e"><span>Autorizo a Vocera a usar estos datos para responderme. <a href="privacidad.html">Privacidad</a></span></label><p class="campo__error" id="c-acepto-e" role="alert"></p></div>
+<div class="campo acepto ancho"><label><input type="checkbox" name="acepto" id="c-acepto" aria-describedby="c-acepto-e"><span>Autorizo a Vocera a usar estos datos para responder mi consulta y a guardarlos en servidores fuera del Perú. <a href="/privacidad">Política de privacidad</a></span></label><p class="campo__error" id="c-acepto-e" role="alert"></p></div>
+<div class="campo acepto ancho"><label><input type="checkbox" name="promos" id="c-promos"><span>Quiero recibir novedades y promociones de Vocera por WhatsApp o correo (opcional). Puedo darme de baja cuando quiera.</span></label></div>
 <button class="btn" type="submit">Pedir reunión</button></form>
 <div class="listo" id="fin-contacto" tabindex="-1" role="status" hidden><h3></h3><p></p><a class="btn" href="#" target="_blank" rel="noopener">Continuar en WhatsApp</a></div></div>
 </section>`;
@@ -174,7 +177,7 @@ ${vac.length === 1 ? '<p class="portal__nota">Es nuestra única búsqueda abiert
 <div class="ficha__dos"><section><h3>Qué harás</h3>${lis(v.haras)}</section><section><h3>Qué buscamos</h3>${lis(v.buscamos)}</section></div>
 <section><h3>Cómo se paga</h3><div class="ficha__pago"><table class="tramos"><caption class="oculto">Comisión e ingreso según tus ventas del mes</caption><thead><tr><th scope="col">Ventas en el mes</th><th scope="col">Comisión</th><th scope="col">Ganas al mes</th></tr></thead><tbody>${v.tramos.map(t => `<tr>${t.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table><div>${lis(v.cobro)}</div></div><p class="ficha__ej">${v.ejemplo}</p></section>
 <section><h3>Cómo es el proceso</h3><ol class="proceso">${v.proceso.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ol></section>
-<section class="ficha__priv"><h3>Qué hacemos con tus datos</h3><p>Vocera usa tu nombre, WhatsApp, ciudad, experiencia y el canal por el que llegaste solo para evaluar tu postulación y contactarte. No los vendemos. Puedes pedir que los corrijamos o eliminemos en <a href="mailto:${CORREO}">${CORREO}</a>. <a href="privacidad.html#postulantes">Leer la política de privacidad</a></p></section>
+<section class="ficha__priv"><h3>Qué hacemos con tus datos</h3><p>Vocera usa tu nombre, WhatsApp, ciudad, experiencia y el canal por el que llegaste solo para evaluar tu postulación y contactarte. Un puntaje automático ordena las postulaciones; una persona decide. No vendemos tus datos. Puedes pedir que los corrijamos o eliminemos en <a href="mailto:${CORREO}">${CORREO}</a>. <a href="/privacidad#postulantes">Leer la política de privacidad</a></p></section>
 </article>`).join('\n')}</div></section>
 <div class="postbar" hidden><p><strong>${vac[0].gana}</strong><span>${vac[0].ganasub}</span></p><button class="btn" type="button" data-postula="${vac[0].id}">Postular</button></div>
 <dialog class="postula" id="postula" aria-labelledby="postula-t"><div class="postula__cab">${logo}<p><strong class="postula__puesto"></strong><span>Vocera</span></p><button class="postula__x" type="button">Cerrar</button></div><div class="postula__avance"><p></p><div role="progressbar" aria-label="Avance de la postulación" aria-valuemin="0"><i></i></div></div><div class="postula__cuerpo"></div></dialog>
@@ -183,17 +186,12 @@ ${vac.length === 1 ? '<p class="portal__nota">Es nuestra única búsqueda abiert
 
 /* ---------- Privacidad y 404 ---------- */
 pagina({
-  archivo: 'privacidad.html', titulo: 'Política de privacidad | Vocera', desc: 'Cómo usa Vocera los datos que dejas en esta web.', tema: 'papel',
-  cuerpo: `<section class="legal" data-tema="papel"><h1>Política de privacidad</h1><p>Actualizada el 19 de diciembre de 2026.</p>
-<h2>Quién usa tus datos</h2><p>Vocera, agencia de marketing en Perú. Para cualquier pedido sobre tus datos, escribe a <a href="mailto:${CORREO}">${CORREO}</a>.</p>
-<h2>Qué datos pedimos y para qué</h2><ul><li><strong>Consultas de empresas:</strong> empresa, correo, WhatsApp, objetivo y mensaje, para responderte y preparar una propuesta.</li><li id="postulantes"><strong>Postulaciones:</strong> nombre, WhatsApp, ciudad, experiencia, enlaces que compartas y el canal por el que llegaste, para evaluar tu perfil y contactarte.</li><li><strong>Arma tu pedido:</strong> lo que marcas, sin tu nombre ni tu teléfono, para saber qué necesitan las empresas.</li></ul><p>No vendemos tus datos ni los usamos para otro fin sin pedirte permiso.</p>
-<h2>Dónde se guardan</h2><p>Los formularios se guardan en una base de datos propia, en un servidor de Namecheap, con acceso restringido al equipo de Vocera. Si ese servidor no responde, las consultas de empresas se guardan en una hoja de cálculo de Google. Si continúas por WhatsApp, también se aplica la política de ese servicio. Estos proveedores pueden procesar los datos fuera del Perú.</p>
-<h2>Cuánto tiempo</h2><p>Conservamos consultas y postulaciones hasta 12 meses, salvo que empecemos a trabajar contigo o nos pidas eliminarlas antes. Las copias de seguridad se borran a los 14 días.</p>
-<h2 id="medicion">Medición de visitas</h2><p>Solo si lo aceptas, usamos el píxel de Meta para saber qué anuncios y páginas generan consultas. <button type="button" class="enlace-btn" onclick="try{localStorage.removeItem('vocera-medicion')}catch(e){}document.querySelector('.aviso').hidden=false">Cambiar mi decisión</button></p>
-<h2>Tus derechos</h2><p>Puedes pedir acceso, rectificación, cancelación u oposición sobre tus datos, y retirar tu autorización, escribiendo al correo indicado. Si no quedas conforme, puedes acudir a la Autoridad Nacional de Protección de Datos Personales.</p></section>`
+  archivo: 'privacidad.html', titulo: 'Política de privacidad | Vocera', desc: 'Qué datos recibe Vocera, para qué los usa, quién los recibe y cómo ejercer tus derechos.', tema: 'papel',
+  cuerpo: politica({ legal, correo: CORREO, whatsapp: WAV })
 });
+if (!legal.responsable || !legal.domicilio) console.warn('NO PUBLICAR: falta responsable o domicilio en fuente/legal.json');
 pagina({ archivo: '404.html', titulo: 'Página no encontrada | Vocera', desc: 'Esta página no existe.', indexa: false, cuerpo: '<section class="stop perdida" data-tema="senal"><div><h1>Aquí no hay nada en venta.</h1><p>El enlace cambió o la página ya no existe.</p><a class="btn btn--claro" href="/">Ir al inicio</a></div></section>' });
-const urls = ['', ...servicios.map(x => x.h), 'trabaja.html', 'privacidad.html'];
+const urls = ['', ...servicios.map(x => x.h), 'trabaja.html', 'privacidad'];
 writeFileSync(join(SAL, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${URLB}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(SAL, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /fuente/\n\nSitemap: ${URLB}sitemap.xml\n`);
 console.log('Páginas generadas');

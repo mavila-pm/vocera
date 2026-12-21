@@ -49,11 +49,18 @@
     var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
     window._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
     var s = d.createElement('script'); s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js'; d.head.appendChild(s);
+    window.fbq('set', 'autoConfig', false, V.pixel); /* que no lea lo que se escribe en los formularios */
     window.fbq('init', V.pixel); window.fbq('track', 'PageView');
+  }
+  /* Retirar el permiso: borra las cookies de Meta y recarga para que el píxel deje de estar en la página */
+  function olvida() {
+    ['_fbp', '_fbc'].forEach(function (c) { ['', ';domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (x) { d.cookie = c + '=;path=/;max-age=0' + x; }); });
+    if (window.fbq) location.reload();
   }
   var av = q('.aviso'), dec = null; try { dec = localStorage.getItem('vocera-medicion'); } catch (e) { /* sin almacenamiento */ }
   if (dec === 'si') pixel(); else if (!dec && av) av.hidden = false;
-  if (av) av.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; try { localStorage.setItem('vocera-medicion', b.value); } catch (x) { /* sin almacenamiento */ } av.hidden = true; if (b.value === 'si') pixel(); });
+  if (av) av.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; try { localStorage.setItem('vocera-medicion', b.value); } catch (x) { /* sin almacenamiento */ } av.hidden = true; if (b.value === 'si') pixel(); else olvida(); });
+  d.addEventListener('click', function (e) { if (av && e.target.closest('[data-medicion]')) { av.hidden = false; q('button', av).focus(); } });
 
   /* Validación compartida */
   V.error = function (campo, msg) {
@@ -76,10 +83,10 @@
   f.addEventListener('submit', function (e) {
     e.preventDefault(); if (f.elements.sitio.value) return;
     var malo = ['marca', 'email', 'telefono', 'acepto'].map(revisa).filter(Boolean)[0]; if (malo) { malo.focus(); return; }
-    var b = q('[type=submit]', f), extra = [val('telefono') && 'WhatsApp: ' + val('telefono'), val('reunion') && 'Reunión: ' + val('reunion')].filter(Boolean).join(' | ');
+    var b = q('[type=submit]', f), promos = f.elements.promos.checked ? 'Sí' : 'No', extra = [val('telefono') && 'WhatsApp: ' + val('telefono'), val('reunion') && 'Reunión: ' + val('reunion'), 'Autorizó respuesta, política ' + V.politica, 'Promociones: ' + promos].filter(Boolean).join(' | ');
     var txt = 'Hola, Vocera. Quiero conversar sobre mi empresa.\n\nEmpresa: ' + val('marca') + (val('objetivo') ? '\nObjetivo: ' + val('objetivo') : '') + (val('web') ? '\nWeb o redes: ' + val('web') : '') + (val('reunion') ? '\nReunión: ' + val('reunion') : '') + '\nCorreo: ' + val('email') + (val('mensaje') ? '\n\n' + val('mensaje') : '');
     b.disabled = true; b.textContent = 'Enviando…';
-    V.enviar(V.api, { tipo: 'consulta', sitio: '', canal: V.canal, marca: val('marca'), email: val('email'), telefono: val('telefono'), web: val('web'), objetivo: val('objetivo'), reunion: val('reunion'), mensaje: val('mensaje'), acepto: true })
+    V.enviar(V.api, { tipo: 'consulta', sitio: '', canal: V.canal, marca: val('marca'), email: val('email'), telefono: val('telefono'), web: val('web'), objetivo: val('objetivo'), reunion: val('reunion'), mensaje: val('mensaje'), acepto: true, promos: promos, politica: V.politica })
       .catch(function () { return V.enviar(V.reserva, { formType: 'marca', marca: val('marca'), sector: '', web: val('web'), objetivo: val('objetivo'), publico: '', email: val('email'), mensaje: [extra, val('mensaje')].filter(Boolean).join(' | ') }); })
       .then(function (r) { V.evento('Lead', { content_name: 'contacto' }); fin(r === 'previa' ? 'Vista previa: tus datos no se guardaron. En vocera.lat sí se guardan.' : 'Recibimos tu consulta.', 'Para avanzar más rápido, envíanos el mismo resumen por WhatsApp.'); },
         function () { fin('No pudimos guardar tu consulta.', 'Envíanosla por WhatsApp: ya está redactada.'); });

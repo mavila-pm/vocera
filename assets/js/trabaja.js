@@ -51,7 +51,7 @@
         { n: 'nombre', t: 'Nombre y apellido', tipo: 'texto', auto: 'name' },
         { n: 'whatsapp', t: 'WhatsApp', tipo: 'tel', ayuda: '9 dígitos, sin espacios' },
         { n: 'ciudad', t: 'Ciudad o distrito', tipo: 'texto', auto: 'address-level2' },
-        { n: 'acepto', tipo: 'acepto', t: 'Soy mayor de 18 años y acepto que Vocera use estos datos solo para evaluar mi postulación y contactarme.' }] }] }
+        { n: 'acepto', tipo: 'acepto', t: 'Soy mayor de 18 años y acepto que Vocera use estos datos solo para evaluar mi postulación y contactarme, y que los guarde en servidores fuera del Perú.' }] }] }
   };
 
   /* ---------- Ventana de postulación ---------- */
@@ -59,7 +59,7 @@
   function el(t, a, h) { var e = d.createElement(t); Object.keys(a || {}).forEach(function (k) { if (k === 'class') e.className = a[k]; else e.setAttribute(k, a[k]); }); [].concat(h || []).forEach(function (x) { e.append(x); }); return e; }
   function campo(c) {
     var id = 'p-' + c.n, err = el('p', { class: 'campo__error', id: id + '-e', role: 'alert' }), v = datos[c.n], w;
-    if (c.tipo === 'acepto') { w = el('div', { class: 'campo acepto', 'data-n': c.n }, el('label', {}, [el('input', { type: 'checkbox', id: id, name: c.n }), el('span', {}, c.t)])); w.append(el('p', { class: 'campo__ayuda' }, ['Los guardamos hasta 12 meses y puedes pedir que los eliminemos. ', el('a', { href: 'privacidad.html#postulantes', target: '_blank', rel: 'noopener' }, 'Política de privacidad')])); if (v) q('input', w).checked = true; w.append(err); return w; }
+    if (c.tipo === 'acepto') { w = el('div', { class: 'campo acepto', 'data-n': c.n }, el('label', {}, [el('input', { type: 'checkbox', id: id, name: c.n }), el('span', {}, c.t)])); w.append(el('p', { class: 'campo__ayuda' }, ['Los guardamos hasta 12 meses en servidores fuera del Perú y puedes pedir que los eliminemos. Un puntaje automático ordena las postulaciones; una persona decide. ', el('a', { href: '/privacidad#ia', target: '_blank', rel: 'noopener' }, 'Política de privacidad')])); if (v) q('input', w).checked = true; w.append(err); return w; }
     if (c.op) {
       w = el('fieldset', { class: 'campo', 'data-n': c.n }, el('legend', {}, c.t)); if (c.ayuda) w.append(el('p', { class: 'campo__ayuda' }, c.ayuda));
       w.append(el('div', { class: 'opciones' }, c.op.map(function (o) { var i = el('input', { type: c.tipo === 'una' ? 'radio' : 'checkbox', name: c.n, value: o }); i.checked = [].concat(v || []).indexOf(o) > -1; return el('label', { class: 'opcion' }, [i, el('span', {}, o)]); })));
@@ -101,7 +101,7 @@
   }
   function envia(b) {
     var porWa = V.wa(resumen());
-    var t = b.textContent; b.disabled = true; b.textContent = 'Enviando…'; var env = { tipo: 'postulacion', sitio: '', canal: V.canal }; Object.keys(datos).forEach(function (k) { env[k] = Array.isArray(datos[k]) ? datos[k].join(', ') : datos[k]; });
+    var t = b.textContent; b.disabled = true; b.textContent = 'Enviando…'; var env = { tipo: 'postulacion', sitio: '', canal: V.canal, politica: V.politica }; Object.keys(datos).forEach(function (k) { env[k] = Array.isArray(datos[k]) ? datos[k].join(', ') : datos[k]; });
     V.enviar(V.api, env).then(function (r) {
       V.evento('SubmitApplication', { content_name: actual }); guardado[actual] = null;
       cierre(r === 'previa' ? 'Vista previa: no se guardó nada.' : 'Recibimos tu postulación.', 'Si encajas, te escribimos por WhatsApp en un máximo de 48 horas. Después conversamos 15 minutos.');
