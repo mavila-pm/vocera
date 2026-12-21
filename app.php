@@ -15,6 +15,7 @@ const ETIQUETAS = [
   'web' => 'Web o redes', 'objetivo' => 'Objetivo', 'reunion' => 'Reunión', 'mensaje' => 'Mensaje', 'comision' => 'Solo comisión', 'experiencia' => 'Experiencia',
   'negocios' => 'Vende a negocios', 'contactos' => 'Negocios que conoce', 'rubros' => 'Rubros', 'venta' => 'Mejor venta', 'sabe' => 'Sabe de webs', 'horas' => 'Horas por semana',
   'factura' => 'Factura', 'canales' => 'Le compran por', 'falta' => 'Le falta', 'empezar' => 'Empezar por',
+  'promos' => 'Acepta promociones', 'politica' => 'Versión de la política',
 ];
 
 function privado(): string {

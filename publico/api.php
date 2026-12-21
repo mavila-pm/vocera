@@ -19,10 +19,10 @@ try {
   $tipo = $x('tipo'); $f = ['nombre' => '', 'telefono' => '', 'correo' => '', 'ciudad' => '', 'canal' => $x('canal', 30)]; $campos = [];
   $tel = preg_replace('/^51(?=9\d{8}$)/', '', preg_replace('/\D/', '', $x($tipo === 'postulacion' ? 'whatsapp' : 'telefono', 20)));
   if ($tipo === 'consulta') {
-    $f = ['nombre' => $x('marca'), 'telefono' => $tel, 'correo' => $x('email')] + $f; $campos = ['web', 'objetivo', 'reunion', 'mensaje'];
+    $f = ['nombre' => $x('marca'), 'telefono' => $tel, 'correo' => $x('email')] + $f; $campos = ['web', 'objetivo', 'reunion', 'mensaje', 'promos', 'politica'];
     if ($f['nombre'] === '' || !filter_var($f['correo'], FILTER_VALIDATE_EMAIL) || ($tel !== '' && !preg_match('/^9\d{8}$/', $tel)) || ($r['acepto'] ?? false) !== true) sale(422, ['success' => false, 'error' => 'datos']);
   } elseif ($tipo === 'postulacion') {
-    $f = ['nombre' => $x('nombre'), 'telefono' => $tel, 'ciudad' => $x('ciudad')] + $f; $campos = ['comision', 'experiencia', 'negocios', 'contactos', 'rubros', 'venta', 'horas', 'factura'];
+    $f = ['nombre' => $x('nombre'), 'telefono' => $tel, 'ciudad' => $x('ciudad')] + $f; $campos = ['comision', 'experiencia', 'negocios', 'contactos', 'rubros', 'venta', 'horas', 'factura', 'politica'];
     if ($f['nombre'] === '' || !preg_match('/^9\d{8}$/', $tel) || ($r['acepto'] ?? false) !== true) sale(422, ['success' => false, 'error' => 'datos']);
     if ($x('comision') !== 'Sí, me interesa' || $x('experiencia') === 'Menos de 1 año') sale(422, ['success' => false, 'error' => 'filtro']);
   } elseif ($tipo === 'pedido') {
