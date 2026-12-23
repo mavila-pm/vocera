@@ -34,7 +34,7 @@ export function politica({ legal, correo, whatsapp }) {
     ['terceros', 'Quién más los recibe', `<p>Acceden a tus datos las personas del equipo que los necesitan y, según el caso, colaboradores comerciales independientes que trabajan para Vocera. También usamos estos proveedores:</p><ul>
 <li><strong>Namecheap:</strong> base de datos de formularios, sistema de clientes y reenvío de correo.</li>
 <li><strong>GitHub:</strong> alojamiento de esta web.</li>
-<li><strong>Google:</strong> correo, calendario y una hoja de respaldo que recibe la consulta solo si nuestra base no responde.</li>
+<li><strong>Google:</strong> correo, calendario y hojas de cálculo. Una recibe los datos de los formularios y mensajes de anuncios en TikTok para pasarlos a nuestro sistema de clientes. Otra es de respaldo y recibe la consulta de esta web solo si nuestra base no responde.</li>
 <li><strong>Meta:</strong> WhatsApp, Facebook, Instagram, formularios de anuncios y, si lo aceptas, medición.</li>
 <li><strong>TikTok:</strong> formularios de anuncios y mensajes en esa red.</li>
 <li><strong>Anthropic (Claude):</strong> apoyo de inteligencia artificial, como explicamos <a href="#ia">más abajo</a>.</li></ul>
