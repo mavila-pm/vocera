@@ -10,6 +10,7 @@ export function politica({ legal, correo, whatsapp }) {
 <p>Esta política cubre vocera.lat y sus subdominios, nuestros formularios en Meta y TikTok, nuestras redes, el correo, WhatsApp y las reuniones comerciales. No reemplaza el contrato ni la propuesta de cada servicio.</p>`],
     ['datos', 'Qué datos recibimos', `<ul>
 <li><strong>Consultas:</strong> empresa, correo y, si los agregas, WhatsApp, horario de reunión, objetivo, web o redes y mensaje.</li>
+<li><strong>Reserva de reunión:</strong> nombre, WhatsApp, correo, negocio, rubro, día y hora. Google Calendar te envía la invitación. También contamos cuántas veces se abre esa página y se elige una hora, sin guardar datos de quien la visita.</li>
 <li><strong>Formularios de anuncios en Meta y TikTok:</strong> los datos que ves y confirmas antes de enviar, como nombre, teléfono, correo, empresa, cargo o servicio que te interesa.</li>
 <li><strong>Conversaciones y reuniones:</strong> lo que nos cuentas por WhatsApp, correo, redes o llamada, y nuestras notas para darte seguimiento.</li>
 <li><strong>Clientes:</strong> datos de contacto, de facturación y los necesarios para hacer el trabajo.</li>

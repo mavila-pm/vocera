@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es-PE" data-api="https://web.eo.vocera.lat">
+<head>
+<meta charset="utf-8">
+<title>Reserva tu reunión con Vocera</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Elige el día y la hora de tu reunión de 20 minutos por Google Meet y mira cómo sería la web de tu negocio.">
+<meta name="theme-color" content="#1F4BD8">
+<link rel="canonical" href="https://vocera.lat/reservar">
+<link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:site_name" content="Vocera"><meta property="og:title" content="Reserva tu reunión con Vocera"><meta property="og:description" content="Mira cómo sería la web de tu negocio en 20 minutos por Google Meet."><meta property="og:url" content="https://vocera.lat/reservar"><meta property="og:image" content="https://vocera.lat/assets/og-vocera.jpg">
+<link rel="preconnect" href="https://web.eo.vocera.lat" crossorigin><link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--azul:#1F4BD8;--noche:#16389F;--suave:#DCE4FB;--tinta:#12161C;--gris:#4C5562;--linea:#C6CCD4;--papel:#ECEEF0;--mal:#B4232A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--tinta);font:430 17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,dl,dd,fieldset,ol{margin:0;padding:0;border:0}
+h1,h2{font-stretch:114%;font-weight:720;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:var(--azul)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+h2:focus{outline:0}
+html{scroll-padding-bottom:96px}
+:root{--sale:cubic-bezier(.22,1,.36,1)}
+::view-transition-group(*){animation-duration:.34s;animation-timing-function:var(--sale)}
+.lado{view-transition-name:lado}
+::view-transition-group(hora){z-index:9}
+::view-transition-old(root){animation:sale .16s ease-out both}
+::view-transition-new(root){animation:entra .34s var(--sale) both}
+@keyframes sale{to{opacity:0;transform:translateX(calc(var(--va,1)*-28px))}}
+@keyframes entra{from{opacity:0;transform:translateX(calc(var(--va,1)*40px))}}
+.pagina{display:grid;grid-template-rows:auto 1fr;min-height:100vh;min-height:100svh}
+.lado{background:var(--azul);color:#fff;padding:16px 20px 22px;position:relative;overflow:hidden}
+.marca{display:flex;align-items:center;gap:9px;font-weight:720;font-stretch:118%;font-size:18px;margin-bottom:18px}
+.marca svg{height:18px;fill:#fff}
+.lado h1{font-size:clamp(28px,7.6vw,46px);max-width:13em}
+.lado .dato{margin-top:8px;color:var(--suave)}
+.corte{display:none}
+.cita{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.cita .dia{font-size:17px;color:var(--suave)}
+.cita .hora{font-stretch:66%;font-weight:760;font-size:clamp(54px,16vw,118px);line-height:.92;letter-spacing:-.01em;margin-top:4px;white-space:nowrap}
+.cita .hora small{font-size:.4em;font-weight:600;margin-left:.16em}
+.cita button{background:#fff;color:var(--noche);border:0;min-height:44px;padding:0 16px;font-weight:650}
+.lado :focus-visible{outline-color:#fff}
+@media(min-width:900px){
+ .pagina{grid-template:auto/minmax(0,5fr) minmax(0,7fr)}
+ .lado{padding:40px clamp(36px,4vw,64px);display:flex;flex-direction:column}
+ .marca{font-size:22px;margin-bottom:auto}.marca svg{height:22px}
+ .lado h1{font-size:clamp(38px,3.7vw,54px)}
+ .cita{display:block}.cita button{margin-top:22px}
+ .corte{display:block;position:absolute;right:-8%;top:9%;height:46%;fill:var(--noche)}
+ .marca,.lado>div{position:relative}
+}
+.paso{padding:22px 20px 40px;width:100%;max-width:640px;margin:0 auto}
+.paso h2{font-size:23px;margin-bottom:14px}
+.dias,.tramos{position:relative;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.dias{gap:8px}
+.dias::before,.tramos::before{content:"";position:absolute;left:0;transition:transform .24s var(--sale);pointer-events:none}
+.dias::before{top:0;bottom:0;width:calc((100% - (var(--n,3) - 1)*8px)/var(--n,3));background:var(--tinta);transform:translateX(calc(var(--i,0)*(100% + 8px)))}
+.dias button{position:relative;background:none;border:1.5px solid var(--linea);padding:9px 4px 10px;line-height:1.2;transition:color .2s,border-color .2s,transform .12s}
+.dias span{display:block;font-size:14px;color:var(--gris);transition:color .2s}
+.dias b{display:block;font-size:20px;font-weight:700}
+.dias button[aria-pressed=true]{border-color:var(--tinta);color:#fff}
+.dias button[aria-pressed=true] span{color:#fff}
+.tramos{margin:18px 0 14px;border-bottom:1.5px solid var(--linea)}
+.tramos::before{bottom:-1.5px;height:4px;width:calc(100%/var(--n,3));background:var(--azul);transform:translateX(calc(var(--i,0)*100%))}
+.tramos button{background:none;border:0;min-height:48px;padding:0 4px;font-weight:600;color:var(--gris);transition:color .2s}
+.tramos button[aria-pressed=true]{color:var(--azul);font-weight:700}
+.horas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;animation:horas .24s var(--sale)}
+@keyframes horas{from{opacity:0;transform:translateY(6px)}}
+.horas button{background:var(--suave);color:var(--noche);border:0;height:54px;font-stretch:74%;font-weight:700;font-size:24px;font-variant-numeric:tabular-nums;transition:background .12s,color .12s,transform .12s}
+.horas button:active,.dias button:active,.agendar:active{transform:scale(.965)}
+.horas button:active,.horas button[aria-pressed=true]{background:var(--azul);color:#fff}
+@media(hover:hover){.horas button:hover{background:var(--azul);color:#fff}.dias button:hover{border-color:var(--tinta)}}
+.otra{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid var(--tinta);min-height:48px;padding:6px 18px;font-weight:650;color:var(--tinta);text-decoration:none}
+#conservar{margin-top:20px;width:100%}
+.zona{margin-top:18px;font-size:14px;color:var(--gris)}
+.nota{background:var(--suave);color:var(--noche);padding:12px 14px;margin-bottom:16px;font-size:16px}
+.vacio{display:grid;gap:14px;justify-items:start}
+@media(min-width:900px){.paso{align-self:center;padding:48px clamp(32px,5vw,72px);max-width:720px}.paso h2{font-size:30px;margin-bottom:20px}}
+.campos{display:grid;gap:14px}
+.campo label{display:block;font-weight:600;font-size:16px;margin-bottom:5px}
+.campo{position:relative}
+.campo::after{content:"";position:absolute;right:15px;top:46px;width:8px;height:14px;border:solid var(--azul);border-width:0 3px 3px 0;transform:rotate(42deg) scale(0);transition:transform .26s var(--sale);pointer-events:none}
+.campo.bien::after{transform:rotate(42deg) scale(1)}
+.campo.bien input{padding-right:42px}.campo:has(select)::after{right:42px}.campo.bien select{padding-right:66px}
+.campo small{font-size:14px;font-weight:430;color:var(--gris);margin-left:3px}
+.campo input,.campo select{width:100%;height:50px;border:1.5px solid #8A94A3;border-radius:0;background:#fff;padding:0 13px;font-size:17px;appearance:none;-webkit-appearance:none}
+.campo select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2312161C' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:38px}
+.campo input:focus,.campo select:focus{outline:0;border-color:var(--azul);box-shadow:inset 0 0 0 1.5px var(--azul)}
+[aria-invalid=true]{border-color:var(--mal)!important}
+.error{color:var(--mal);font-size:15px;font-weight:550;line-height:1.35}
+.error:not(:empty){margin-top:5px}
+.sugiere{background:none;border:0;padding:0;min-height:44px;color:var(--azul);text-decoration:underline;font-size:15px;text-align:left}
+.permiso{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;font-size:14.5px;line-height:1.42;color:var(--gris);cursor:pointer;padding:4px 0}
+.permiso input{width:24px;height:24px;margin:0;accent-color:var(--azul)}
+.fijo{position:sticky;bottom:0;background:#fff;padding:10px 0 12px;margin-bottom:-12px}
+.agendar{position:relative;overflow:hidden;width:100%;padding:8px 12px;line-height:1.2;min-height:54px;border:0;background:var(--azul);color:#fff;font-weight:700;font-size:18px;transition:background .15s}
+.agendar:hover{background:var(--noche)}
+.agendar[aria-disabled=true]{background:var(--noche);cursor:progress}
+.agendar span{position:relative}
+.agendar::before{content:"";position:absolute;inset:0 -30% 0 -30%;background:var(--azul);transform:skewX(-19.8deg) translateX(-101%)}
+.agendar[aria-disabled=true]::before{transform:skewX(-19.8deg) translateX(-12%);transition:transform 1.1s cubic-bezier(.2,.7,.3,1)}
+@media(min-width:620px){.par{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+@media(max-width:619px){.par{display:grid;gap:14px}}
+.listo p{max-width:34em}
+.sello{position:absolute!important;right:20px;top:50%;height:58px;fill:#fff;margin-top:-10px}
+.sello path{animation:sello .5s var(--sale) both}.sello path+path{animation-delay:.12s}
+@keyframes sello{from{opacity:0;transform:translate(-36px,100px)}}
+@media(min-width:900px){.sello{display:none}.corte{transition:fill .6s .15s}.hecho .corte{fill:#fff}}
+.sigue{display:grid;gap:12px;margin:22px 0;list-style:none}
+.sigue li{border-top:1.5px solid var(--linea);padding-top:12px}
+.sigue b{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="pagina">
+<header class="lado">
+<svg class="corte" viewBox="0 0 121 100" aria-hidden="true"><path d="M36 0H68L32 100H0ZM89 0H121L85 100H53Z"/></svg>
+<p class="marca"><svg viewBox="0 0 121 100" aria-hidden="true"><path d="M36 0H68L32 100H0ZM89 0H121L85 100H53Z"/></svg>Vocera</p>
+<div id="promesa"><h1>Mira cómo sería la web de tu negocio</h1><p class="dato">Reunión de 20 minutos por Google Meet</p></div>
+<div id="cita" class="cita" hidden><div><p class="dia" id="citaDia"></p><p class="hora" id="citaHora"></p></div><button type="button" id="cambiar">Cambiar</button></div>
+<svg class="sello" id="sello" viewBox="0 0 121 100" aria-hidden="true" hidden><path d="M36 0H68L32 100H0Z"/><path d="M89 0H121L85 100H53Z"/></svg>
+</header>
+
+<section class="paso" id="p0" aria-live="polite">
+<noscript><p>Para elegir tu hora, activa JavaScript o <a href="https://wa.me/51972315091">escríbenos por WhatsApp</a>.</p></noscript>
+<div class="vacio" id="carga"><p>Buscando horas libres…</p></div>
+</section>
+
+<section class="paso" id="p1" aria-labelledby="t1" hidden>
+<p class="nota" id="aviso" role="alert" hidden></p>
+<h2 id="t1" tabindex="-1">Elige el día y la hora</h2>
+<div class="dias" id="dias" role="group" aria-label="Día"></div>
+<div class="tramos" id="tramos" role="group" aria-label="Momento del día"></div>
+<div class="horas" id="horas" role="group" aria-label="Hora"></div>
+<button type="button" class="otra" id="conservar" hidden></button>
+<p class="zona">Toca una hora para continuar. Hora de Perú.</p>
+</section>
+
+<section class="paso" id="p2" aria-labelledby="t2" hidden>
+<h2 id="t2" tabindex="-1">¿Con quién nos reunimos?</h2>
+<form id="f" class="campos" novalidate>
+<div class="campo" data-nuevo><label for="nombre">Tu nombre</label><input id="nombre" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" aria-describedby="e-nombre"><p class="error" id="e-nombre" aria-live="polite"></p></div>
+<div class="par">
+<div class="campo" data-nuevo><label for="tel">WhatsApp <small>9 dígitos</small></label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="17" aria-describedby="e-tel"><p class="error" id="e-tel" aria-live="polite"></p></div>
+<div class="campo" id="c-correo"><label for="correo">Correo <small>para enviarte el enlace</small></label><input id="correo" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="120" aria-describedby="e-correo"><p class="error" id="e-correo" aria-live="polite"></p><button type="button" class="sugiere" id="sugiere" hidden></button></div>
+</div>
+<div class="par" data-nuevo>
+<div class="campo"><label for="negocio">Nombre de tu negocio</label><input id="negocio" name="organization" autocomplete="organization" enterkeyhint="done" maxlength="100" aria-describedby="e-negocio"><p class="error" id="e-negocio" aria-live="polite"></p></div>
+<div class="campo"><label for="rubro">Rubro</label><select id="rubro" aria-describedby="e-rubro"><option value="">Elige uno</option><option>Turismo y viajes</option><option>Construcción y alquiler de equipos</option><option>Automotriz</option><option>Salud y belleza</option><option>Restaurantes y comida</option><option>Tienda o comercio</option><option>Servicios profesionales</option><option>Otro</option></select><p class="error" id="e-rubro" aria-live="polite"></p></div>
+</div>
+<div class="campo" id="c-otro" hidden><label for="otro">¿Cuál es tu rubro?</label><input id="otro" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" maxlength="60" aria-describedby="e-otro"><p class="error" id="e-otro" aria-live="polite"></p></div>
+<div data-nuevo><label class="permiso" for="permiso"><input type="checkbox" id="permiso" aria-describedby="e-permiso"><span>Autorizo a Vocera a usar estos datos para responder mi solicitud por WhatsApp, llamada o correo, y a guardarlos en servidores fuera del Perú. <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a></span></label><p class="error" id="e-permiso" aria-live="polite"></p></div>
+<p class="error" id="e-envio" role="alert"></p>
+<div class="fijo"><button class="agendar" id="agendar" type="submit"><span id="rotulo">Agendar reunión</span></button></div>
+</form>
+</section>
+
+<section class="paso listo" id="p3" aria-labelledby="t3" hidden>
+<h2 id="t3" tabindex="-1"></h2>
+<p id="resumen"></p>
+<ol class="sigue">
+<li><b>Te llamaremos para confirmar</b>Será una llamada corta<span id="alTel"></span>.</li>
+<li><b>Recibirás la invitación en tu correo</b>Llegará<span id="alCorreo"></span> con el enlace de Google Meet.</li>
+</ol>
+<button type="button" class="otra" id="moverla">Cambiar la hora</button>
+<a class="otra" id="porWa" target="_blank" rel="noopener" hidden>Cambiar la hora por WhatsApp</a>
+</section>
+</main>
+<script src="assets/js/reservar.js?v=20261222r"></script>
+</body>
+</html>
