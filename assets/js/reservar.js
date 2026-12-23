@@ -3,7 +3,8 @@
 const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),API=document.documentElement.dataset.api||'',Q=new URLSearchParams(location.search);
 const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],MES=['ene','feb','mar','abr','may','jun','jul','ago','set','oct','nov','dic'],MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
 const CAMPOS=['nombre','tel','correo','negocio','rubro','otro','permiso'];
-const FUENTE=Q.get('utm_source')||(Q.has('ttclid')?'tiktok':Q.has('fbclid')?'meta':''),ORIGEN=Q.get('utm_content')||'';
+/* Lo orgánico no cuenta como pauta: si no, el costo por lead saldría más bajo de lo real. */
+const FUENTE=Q.get('utm_medium')==='organico'?'':Q.get('utm_source')||(Q.has('ttclid')?'tiktok':Q.has('fbclid')?'meta':''),ORIGEN=Q.get('utm_content')||'',VL=Q.get('vl')||'';
 let e={paso:1,dia:'',min:null,movida:false,k:Q.get('k')||''},D=null;
 
 /* ---------- Conexión con Web.eo ---------- */
@@ -91,7 +92,7 @@ let enviando=false;
 async function choque(){e.min=null;try{await traer()}catch{}if(!D.dias.length)return vacio();ir(1);$('aviso').textContent='Esa hora se acaba de ocupar. Elige otra: no tendrás que escribir tus datos otra vez.';$('aviso').hidden=false}
 const RED='No pudimos guardar la reunión. Revisa tu conexión y vuelve a intentarlo: tus datos siguen aquí.';
 async function enviar(){
- const r=await pedir('',{fecha:e.dia,hora:aHora(e.min),...(e.k&&{k:e.k}),...(pide('correo')&&!e.movida&&{correo:$('correo').value.trim()}),...(!e.k&&{nombre:$('nombre').value.trim(),telefono:tel(),negocio:$('negocio').value.trim(),rubro:$('rubro').value==='Otro'?$('otro').value.trim():$('rubro').value,acepto:$('permiso').checked,fuente:FUENTE,origen:ORIGEN})});
+ const r=await pedir('',{fecha:e.dia,hora:aHora(e.min),...(e.k&&{k:e.k}),...(pide('correo')&&!e.movida&&{correo:$('correo').value.trim()}),...(!e.k&&{nombre:$('nombre').value.trim(),telefono:tel(),negocio:$('negocio').value.trim(),rubro:$('rubro').value==='Otro'?$('otro').value.trim():$('rubro').value,acepto:$('permiso').checked,fuente:FUENTE,origen:ORIGEN,vl:VL})});
  e.atiende=r.atiende||'';e.negocio=r.negocio;if(r.clave)e.k=r.clave;D.conCorreo=true;
 }
 const ocupada=x=>x.estado===409&&!/ya tiene/i.test(x.mensaje);

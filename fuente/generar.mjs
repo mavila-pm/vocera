@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { politica } from './privacidad.mjs';
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..'), SAL = process.env.SALIDA || raiz;
 const WA = readFileSync(join(raiz, 'assets/js/config.js'), 'utf8').match(/whatsapp: '(\d+)'/)[1], WAV = '+' + WA.replace(/^(51)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4'), CORREO = 'mavila@vocera.lat', URLB = 'https://vocera.lat/';
-const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261222r';
+const wa = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`, V = '20261223v';
 const vac = JSON.parse(readFileSync(join(raiz, 'fuente/vacantes.json'), 'utf8'));
 const legal = JSON.parse(readFileSync(join(raiz, 'fuente/legal.json'), 'utf8'));
 const marca = '<svg viewBox="0 0 121 100" aria-hidden="true"><path d="M36 0H68L32 100H0ZM89 0H121L85 100H53Z"/></svg>';
