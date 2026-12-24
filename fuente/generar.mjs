@@ -13,7 +13,7 @@ const redes = [['Instagram', 'https://www.instagram.com/vocera.peru'], ['TikTok'
 const menu = [['marketing.html', 'Marketing'], ['trade-marketing.html', 'Trade marketing'], ['creatividad.html', 'Creatividad'], ['tecnologia.html', 'Tecnología'], ['trabaja.html', 'Trabaja con nosotros']];
 const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Vocera', url: URLB, logo: URLB + 'assets/favicon-512x512.png', slogan: 'Conectar para crecer', email: CORREO, telephone: WAV, areaServed: { '@type': 'Country', name: 'Perú' }, sameAs: redes.map(r => r[1]) };
 
-function pagina({ archivo, titulo, desc, cuerpo, js = [], ld = [], indexa = true, tema = 'senal' }) {
+function pagina({ archivo, titulo, desc, cuerpo, js = [], ld = [], indexa = true, tema = 'senal', og = 'portada', ogAlt = 'Vocera: la web de tu negocio, antes de la reunión' }) {
   const u = URLB + (archivo === 'index.html' ? '' : archivo === 'privacidad.html' ? 'privacidad' : archivo), act = h => h === archivo ? ' aria-current="page"' : '';
   const enlaces = menu.map(([h, t]) => `<a href="${h}"${act(h)}>${t}</a>`).join('');
   const html = `<!DOCTYPE html>
@@ -30,8 +30,9 @@ ${indexa ? `<link rel="canonical" href="${u}">` : '<meta name="robots" content="
 <link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:site_name" content="Vocera">
 <meta property="og:title" content="${titulo}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${u}">
-<meta property="og:image" content="${URLB}assets/og-vocera.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Vocera: hacemos ruido donde se vende">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${URLB}assets/og/${og}.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${ogAlt}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${URLB}assets/og/${og}.jpg"><meta name="twitter:image:alt" content="${ogAlt}">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/vocera.css?v=${V}">
 ${[org, ...ld].map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join('\n')}
@@ -69,14 +70,14 @@ const servicios = [
   { f: 'web', h: 'tecnologia.html', n: 'Tecnología', d: 'Webs, cotizadores y automatizaciones que convierten visitas en pedidos.' }
 ];
 /* Portada: página propia en fuente/portada.html, con sus estilos, código e imágenes en assets/portada/. Si cambias esos archivos, sube VP. */
-const VP = '20261224b';
+const VP = '20261224c';
 mkdirSync(SAL, { recursive: true }); writeFileSync(join(SAL, 'index.html'), readFileSync(join(raiz, 'fuente/portada.html'), 'utf8').replaceAll('{{V}}', VP));
 
 /* ---------- Servicios ---------- */
 const servicio = ({ archivo, f, titulo, desc, h1, sub, dolor, incluye, nota, pasos, pide }) => {
   const k = servicios.findIndex(x => x.h === archivo), sig = servicios[(k + 1) % servicios.length];
   pagina({
-    archivo, titulo, desc,
+    archivo, titulo, desc, og: archivo.replace('.html', ''), ogAlt: `Vocera: ${h1.replace(/<[^>]+>/g, '').trim()}`,
     ld: [{ '@context': 'https://schema.org', '@type': 'Service', name: servicios[k].n, description: desc, provider: { '@type': 'Organization', name: 'Vocera', url: URLB }, areaServed: { '@type': 'Country', name: 'Perú' } }],
     cuerpo: `<section class="stop" data-tema="senal"><div><h1>${h1}</h1><p>${sub}</p><a class="btn btn--claro" href="${wa(pide)}" target="_blank" rel="noopener">Conversar por WhatsApp</a></div><img src="assets/img/senal-${f}.webp" alt="" width="1000" height="700"></section>
 <section class="scuerpo" data-tema="papel"><div class="scuerpo__idea"><h2>${dolor[0]}</h2><p>${dolor[1]}</p></div>
@@ -124,7 +125,7 @@ const dato = (i, t) => `<span class="dato"><svg viewBox="0 0 24 24" aria-hidden=
 const dia = f => new Date(f + 'T12:00:00Z').toLocaleDateString('es-PE', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const fecha = v => `<time datetime="${v.publicado}" data-hace>Publicado el ${dia(v.publicado)}</time>`, lis = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`, modos = [...new Set(vac.map(v => v.modalidad))];
 pagina({
-  archivo: 'trabaja.html', titulo: 'Trabaja con nosotros: setter freelance de ventas | Vocera', desc: 'Setter freelance de ventas, remoto. Gana S/ 3,000 o más al mes con 10 ventas. Solo por comisión, sin sueldo fijo.', js: ['trabaja'],
+  archivo: 'trabaja.html', og: 'trabaja', ogAlt: 'Vocera: trabaja con nosotros como setter freelance de ventas', titulo: 'Trabaja con nosotros: setter freelance de ventas | Vocera', desc: 'Setter freelance de ventas, remoto. Gana S/ 3,000 o más al mes con 10 ventas. Solo por comisión, sin sueldo fijo.', js: ['trabaja'],
   cuerpo: `<section class="portal__cab" data-tema="senal"><h1>Trabaja con nosotros</h1>
 <div class="buscador" role="search"><label class="oculto" for="b-texto">Buscar puesto o palabra clave</label><input id="b-texto" type="search" placeholder="Buscar puesto o palabra clave" autocomplete="off">${modos.length > 1 ? `<label class="oculto" for="b-modo">Modalidad</label><select id="b-modo"><option value="">Toda modalidad</option>${modos.map(a => `<option>${a}</option>`).join('')}</select>` : ''}</div></section>
 <section class="portal" data-tema="papel" aria-label="Puestos"><div class="portal__lista"><p class="portal__cuenta" role="status">${vac.length === 1 ? '1 puesto abierto' : vac.length + ' puestos abiertos'}</p>
@@ -155,6 +156,7 @@ pagina({ archivo: '404.html', titulo: 'Página no encontrada | Vocera', desc: 'E
 const urls = ['', ...servicios.map(x => x.h), 'trabaja.html', 'privacidad'];
 writeFileSync(join(SAL, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${URLB}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(SAL, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /fuente/\n\nSitemap: ${URLB}sitemap.xml\n`);
+writeFileSync(join(SAL, 'site.webmanifest'), JSON.stringify({ name: 'Vocera', short_name: 'Vocera', lang: 'es-PE', start_url: '/', scope: '/', display: 'browser', background_color: '#F5F6F7', theme_color: '#1F4BD8', icons: [192, 512].map(n => ({ src: `/assets/favicon-${n}x${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }, null, 2) + '\n');
 console.log('Páginas generadas');
 
 /* ---------- Reserva: página propia, sin menú ni medición de Meta. Se conecta con Web.eo (web.eo.vocera.lat). ---------- */

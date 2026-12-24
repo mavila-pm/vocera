@@ -19,6 +19,7 @@ Los `.html` de la raíz se generan: no los edites a mano. Si cambias CSS o JS, s
 ## Piezas
 
 - `assets/portada/`: portada de páginas web (24 de diciembre de 2026). `portada.js` mueve el carrusel, el titular, la regla y el formulario de creadores; `medicion.js` pide permiso para el píxel de Meta y pasa el origen del anuncio a `/reservar`. El formulario de creadores no guarda nada: abre WhatsApp con la ficha escrita.
+- `assets/og/`: imagen de 1200 × 630 para compartir cada página (menos de 300 KB, para WhatsApp). Privacidad y 404 usan la de la portada. Si cambias una, ponle otro nombre: WhatsApp y Facebook guardan la anterior.
 - El saludo de fiestas aparece solo del 20 de diciembre de 2026 al 6 de enero de 2027.
 - `assets/js/escena.js`, `portada.js` y `plan.js` eran de la portada anterior. Ya no se usan; quedan por si se vuelve atrás.
 - Los avisos de trabajo usan `trabaja.html?c=facebook`, `?c=linkedin`, etc. Agrega `#setter` al final (`trabaja.html?c=facebook#setter`) para abrir el puesto directo en el celular. El canal se guarda con la postulación.
@@ -36,7 +37,7 @@ La portada de agencia anterior está en la rama `respaldo/web-publicada-2026-12-
 | --- | --- | --- |
 | `assets/fonts/archivo.woff2` | Archivo, Omnibus-Type | SIL Open Font License 1.1 |
 | `assets/portada/letra/` | Archivo, Playfair Display, Alfa Slab One, Chango, Oleo Script, Passion One, Racing Sans One y Shrikhand | SIL Open Font License 1.1 |
-| `assets/portada/img/r-*.webp` | Pexels | Licencia de Pexels |
+| `assets/portada/img/r-*.webp` y la foto de `assets/og/portada.jpg` | Pexels | Licencia de Pexels |
 
 Las capturas de `assets/portada/` son de páginas diseñadas por Vocera; las marcas que aparecen son de sus dueños. Las demás ilustraciones son propias.
 
