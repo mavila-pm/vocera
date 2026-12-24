@@ -69,7 +69,7 @@ const servicios = [
   { f: 'web', h: 'tecnologia.html', n: 'Tecnología', d: 'Webs, cotizadores y automatizaciones que convierten visitas en pedidos.' }
 ];
 /* Portada: página propia en fuente/portada.html, con sus estilos, código e imágenes en assets/portada/. Si cambias esos archivos, sube VP. */
-const VP = '20261224a';
+const VP = '20261224b';
 mkdirSync(SAL, { recursive: true }); writeFileSync(join(SAL, 'index.html'), readFileSync(join(raiz, 'fuente/portada.html'), 'utf8').replaceAll('{{V}}', VP));
 
 /* ---------- Servicios ---------- */
