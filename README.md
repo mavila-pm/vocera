@@ -37,7 +37,7 @@ La portada de agencia anterior está en la rama `respaldo/web-publicada-2026-12-
 | --- | --- | --- |
 | `assets/fonts/archivo.woff2` | Archivo, Omnibus-Type | SIL Open Font License 1.1 |
 | `assets/portada/letra/` | Archivo, Playfair Display, Alfa Slab One, Chango, Oleo Script, Passion One, Racing Sans One y Shrikhand | SIL Open Font License 1.1 |
-| `assets/portada/img/r-*.webp` y la foto de `assets/og/portada.jpg` | Pexels | Licencia de Pexels |
+| `assets/portada/img/r-*.webp` | Pexels | Licencia de Pexels |
 
 Las capturas de `assets/portada/` son de páginas diseñadas por Vocera; las marcas que aparecen son de sus dueños. Las demás ilustraciones son propias.
 

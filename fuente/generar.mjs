@@ -13,7 +13,7 @@ const redes = [['Instagram', 'https://www.instagram.com/vocera.peru'], ['TikTok'
 const menu = [['marketing.html', 'Marketing'], ['trade-marketing.html', 'Trade marketing'], ['creatividad.html', 'Creatividad'], ['tecnologia.html', 'Tecnología'], ['trabaja.html', 'Trabaja con nosotros']];
 const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Vocera', url: URLB, logo: URLB + 'assets/favicon-512x512.png', slogan: 'Conectar para crecer', email: CORREO, telephone: WAV, areaServed: { '@type': 'Country', name: 'Perú' }, sameAs: redes.map(r => r[1]) };
 
-function pagina({ archivo, titulo, desc, cuerpo, js = [], ld = [], indexa = true, tema = 'senal', og = 'portada', ogAlt = 'Vocera: la web de tu negocio, antes de la reunión' }) {
+function pagina({ archivo, titulo, desc, cuerpo, js = [], ld = [], indexa = true, tema = 'senal', og = 'portada-autos', ogAlt = 'Vocera: la web de tu negocio, antes de la reunión' }) {
   const u = URLB + (archivo === 'index.html' ? '' : archivo === 'privacidad.html' ? 'privacidad' : archivo), act = h => h === archivo ? ' aria-current="page"' : '';
   const enlaces = menu.map(([h, t]) => `<a href="${h}"${act(h)}>${t}</a>`).join('');
   const html = `<!DOCTYPE html>
@@ -70,7 +70,7 @@ const servicios = [
   { f: 'web', h: 'tecnologia.html', n: 'Tecnología', d: 'Webs, cotizadores y automatizaciones que convierten visitas en pedidos.' }
 ];
 /* Portada: página propia en fuente/portada.html, con sus estilos, código e imágenes en assets/portada/. Si cambias esos archivos, sube VP. */
-const VP = '20261224d';
+const VP = '20261224e';
 mkdirSync(SAL, { recursive: true }); writeFileSync(join(SAL, 'index.html'), readFileSync(join(raiz, 'fuente/portada.html'), 'utf8').replaceAll('{{V}}', VP));
 
 /* ---------- Servicios ---------- */
@@ -152,6 +152,7 @@ pagina({
   archivo: 'privacidad.html', titulo: 'Política de privacidad | Vocera', desc: 'Qué datos recibe Vocera, para qué los usa, quién los recibe y cómo ejercer tus derechos.', tema: 'papel',
   cuerpo: politica({ legal, correo: CORREO, whatsapp: WAV })
 });
+pagina({ archivo: 'creditos.html', titulo: 'Créditos | Vocera', desc: 'Autores y licencias de las imágenes y modelos que aparecen en vocera.lat.', indexa: false, tema: 'papel', cuerpo: `<section class="legal" data-tema="papel"><h1>Créditos</h1><p class="legal__breve">Imágenes y modelos de otros autores que aparecen en las páginas que mostramos.</p><ul><li><strong>Auto 3D en «Venta de autos», en la imagen para compartir y en una de las páginas de celular:</strong> «Car Concept», de Eric Chadwick, Darmstadt Graphics Group. Licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>, con materiales modificados.</li><li><strong>Machu Picchu, en la página de la agencia de viajes:</strong> <a href="https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG" target="_blank" rel="noopener">Diego Delso, Wikimedia Commons</a>. Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>, recortada.</li><li><strong>Río de Janeiro, en la página de la agencia de viajes:</strong> <a href="https://commons.wikimedia.org/wiki/File:Sugarloaf_Sunrise_2.jpg" target="_blank" rel="noopener">Donatas Dabravolskas, Wikimedia Commons</a>. Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>, recortada.</li><li><strong>Punta Cana, en la página de la agencia de viajes:</strong> <a href="https://commons.wikimedia.org/wiki/File:Punta_Cana_Beach_02.jpg" target="_blank" rel="noopener">NoonIcarus, Wikimedia Commons</a>. Licencia <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>, recortada.</li><li><strong>Iglesia de Oxapampa, en la página de tours:</strong> <a href="https://commons.wikimedia.org/wiki/File:Oxapampa_Per%C3%BA.jpg" target="_blank" rel="noopener">Impulsesito777, Wikimedia Commons</a>. Licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>, recortada.</li></ul><p>Las marcas y fotos de cada negocio son de sus dueños.</p></section>` });
 pagina({ archivo: '404.html', titulo: 'Página no encontrada | Vocera', desc: 'Esta página no existe.', indexa: false, cuerpo: '<section class="stop perdida" data-tema="senal"><div><h1>Aquí no hay nada en venta.</h1><p>El enlace cambió o la página ya no existe.</p><a class="btn btn--claro" href="/">Ir al inicio</a></div></section>' });
 const urls = ['', ...servicios.map(x => x.h), 'trabaja.html', 'privacidad'];
 writeFileSync(join(SAL, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${URLB}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
