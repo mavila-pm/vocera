@@ -99,7 +99,15 @@ details{border-top:1px solid var(--raya)}details:last-child{border-bottom:1px so
  .fin{padding-top:300px;padding-bottom:110px}.fin .arr{grid-template-columns:1fr}.fin h2{font-size:clamp(44px,12.4vw,90px)}.fin footer{grid-template-columns:1fr 1fr}.fin .acc .btn{width:100%;min-height:54px;font-size:17px}
  .abajo{display:flex;position:fixed;z-index:39;left:0;right:0;bottom:0;padding:10px var(--m) calc(10px + env(safe-area-inset-bottom));background:#ffffffee;border-top:1px solid var(--raya);transform:translateY(110%);transition:transform .35s var(--sale)}.abajo.va{transform:none}.abajo .btn{flex:1;min-height:52px;font-size:17px}
 }
-.js [data-fa]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--sale),transform 1.1s var(--sale);transition-delay:calc(var(--d,0)*110ms)}.js [data-fa].ya{opacity:1;transform:none}.js [data-fa=izq]{transform:translateX(-60px)}.js [data-fa=der]{transform:translateX(60px)}.js [data-fa].ya{transform:none}
+.js [data-fa]{--x:0px;--y:20px;opacity:0;transform:translate3d(var(--x),var(--y),0);transition:opacity .42s ease-out,transform .6s ease-out}
+.js [data-fa].arri{--y:-20px}
+.js [data-fa=izq]{--x:-28px;--y:0px}.js [data-fa=der]{--x:28px;--y:0px}
+.js [data-fa].ya{opacity:1;transform:none;transition:opacity .75s cubic-bezier(.22,.61,.36,1),transform .95s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--d,0)*110ms)}
+.js [data-fa].ya.vez{transition-delay:calc(var(--d2,0)*60ms)}
+.js [data-fa]:focus-within{opacity:1;transform:none}
+@keyframes asoma{from{opacity:0}}
+.js .tit>div:not([hidden]){animation:asoma .6s ease-out}
+@media print{.js [data-fa]{opacity:1;transform:none}}
 .js h1 .k{opacity:0}.js h1 .k.ya{opacity:1}.js h1 .tn{opacity:0}.js h1.lista .tn,.js h1 .tn.ya{opacity:1}.js h1:not(.lista) .tn::after{animation:none;transform:scaleX(0)}h1 .cur{display:inline-block;width:.045em;height:.86em;background:var(--azul);vertical-align:-.08em;margin:0 -.045em 0 0}
 .quieta .regla,.quieta .noche,.sin-js .regla,.sin-js .noche{height:auto}.quieta .fija,.sin-js .fija{position:relative;height:auto;min-height:100svh}.sin-js .lienzo,.quieta .lienzo{--b:1;--s:1}.quieta .obra,.sin-js .obra{--c:1;margin-bottom:60px}
 @media(prefers-reduced-motion:reduce){.js [data-fa],.js h1 .k,.js h1 .tn{opacity:1!important;transform:none!important}.oficios div{flex-wrap:wrap;width:auto}.oficios ul+ul{display:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

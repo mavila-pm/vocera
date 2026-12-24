@@ -133,8 +133,14 @@ function pedir(){if(!pide){pide=true;requestAnimationFrame(cuadro)}}
 addEventListener('scroll',pedir,{passive:true});let an=0;addEventListener('resize',()=>{if(innerWidth!==an){an=innerWidth;medir();boceto();carga();cambia()}pedir()});
 an=innerWidth;medir();boceto();leyenda();cambia();if(quieto){pintaRegla(1);quiere=26;boc.style.opacity=dato.style.opacity=0;pant.forEach(e=>e.style.clipPath='inset(0)')}else{pintaRegla(0);arma(0);pasa(0)}cuadro();document.fonts.ready.then(cambia);
 
-/* ---------- Aparecer al llegar ---------- */
-const fa=$$('[data-fa]');if(quieto||!('IntersectionObserver'in window))fa.forEach(e=>e.classList.add('ya'));else{const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ya');o.unobserve(e.target)}}),{rootMargin:'0px 0px -9% 0px'});fa.forEach(e=>o.observe(e))}
+/* ---------- Aparecer y despedirse ---------- */
+/* Entra y sale con un fundido, al bajar y al subir. El navegador avisa cuando un bloque cruza el borde: aquí no se calcula nada en cada scroll. */
+const fa=$$('[data-fa]');if(quieto||!('IntersectionObserver'in window))fa.forEach(e=>e.classList.add('ya'));else{
+ const mira=l=>l.forEach(({target:t,isIntersecting:v,boundingClientRect:r,rootBounds:b})=>{const c=t.classList;
+  if(v){c.remove('arri');c.add('ya');if(!c.contains('vez'))setTimeout(()=>c.add('vez'),2200)}
+  else{c.toggle('arri',r.top<(b?b.top:0));c.remove('ya')}});
+ const libre=new IntersectionObserver(mira,{rootMargin:'-15% 0px -7% 0px'}),fijo=new IntersectionObserver(mira,{rootMargin:'-64px 0px 0px 0px'});
+ fa.forEach(e=>(e.closest('.fija,footer')?fijo:libre).observe(e))}
 
 /* ---------- El titular se escribe solo y luego prueba negocios ---------- */
 const h1=$('h1'),EJ=['tu negocio','tu restaurante','tu taller','tu hotel','tu tienda','tu clínica'],duerme=ms=>new Promise(r=>setTimeout(r,ms));
