@@ -7,7 +7,8 @@ Sitio estático para GitHub Pages. Sin servidor, sin dependencias y sin claves.
 | Quiero… | Edito | Luego |
 | --- | --- | --- |
 | Teléfono o destino de formularios | `assets/js/config.js` | `node fuente/generar.mjs` |
-| Textos, menú o páginas | `fuente/generar.mjs` | `node fuente/generar.mjs` |
+| Portada (`/`) | `fuente/portada.html` y `assets/portada/`. Si cambias CSS, JS o imágenes, sube `VP` en `fuente/generar.mjs` | `node fuente/generar.mjs` |
+| Textos, menú o las demás páginas | `fuente/generar.mjs` | `node fuente/generar.mjs` |
 | Abrir, cerrar o fechar un puesto | `fuente/vacantes.json` (`publicado` es la fecha real del aviso) | `node fuente/generar.mjs` |
 | Política de privacidad | `fuente/privacidad.mjs` y `fuente/legal.json`; si cambia la fecha, cambia también `politica` en `assets/js/config.js` | `node fuente/generar.mjs` |
 | Página de reserva (`/reservar`) | `fuente/reservar.html` y `assets/js/reservar.js`. Las horas y las reuniones son de Web.eo (repositorio `webeo-crm`, `docs/LEADS.md`) | `node fuente/generar.mjs` |
@@ -17,12 +18,15 @@ Los `.html` de la raíz se generan: no los edites a mano. Si cambias CSS o JS, s
 
 ## Piezas
 
-- `assets/js/escena.js`: las 48 barras del logotipo en WebGL, sin librerías. `assets/js/portada.js` cambia su formación al elegir un servicio; el scroll no interviene. Sin 3D se ven `assets/img/senal-*.webp`.
-- Las flechas izquierda y derecha recorren servicios y secciones: sirve para presentar en llamadas.
+- `assets/portada/`: portada de páginas web (24 de diciembre de 2026). `portada.js` mueve el carrusel, el titular, la regla y el formulario de creadores; `medicion.js` pide permiso para el píxel de Meta y pasa el origen del anuncio a `/reservar`. El formulario de creadores no guarda nada: abre WhatsApp con la ficha escrita.
+- El saludo de fiestas aparece solo del 20 de diciembre de 2026 al 6 de enero de 2027.
+- `assets/js/escena.js`, `portada.js` y `plan.js` eran de la portada anterior. Ya no se usan; quedan por si se vuelve atrás.
 - Los avisos de trabajo usan `trabaja.html?c=facebook`, `?c=linkedin`, etc. Agrega `#setter` al final (`trabaja.html?c=facebook#setter`) para abrir el puesto directo en el celular. El canal se guarda con la postulación.
 - Fuera de vocera.lat los formularios no guardan nada (vista previa).
 
 ## Volver atrás
+
+La portada de agencia anterior está en la rama `respaldo/web-publicada-2026-12-24` y en el cambio `a3d1f35`.
 
 `respaldo/remodelacion-v1` guarda la primera versión de la remodelación; `respaldo/web-publicada-2026-12-19`, la web que estaba en vocera.lat y `respaldo/repositorio-2026-10`, la de `main`.
 
@@ -31,8 +35,10 @@ Los `.html` de la raíz se generan: no los edites a mano. Si cambias CSS o JS, s
 | Recurso | Fuente | Licencia |
 | --- | --- | --- |
 | `assets/fonts/archivo.woff2` | Archivo, Omnibus-Type | SIL Open Font License 1.1 |
+| `assets/portada/letra/` | Archivo, Playfair Display, Alfa Slab One, Chango, Oleo Script, Passion One, Racing Sans One y Shrikhand | SIL Open Font License 1.1 |
+| `assets/portada/img/r-*.webp` | Pexels | Licencia de Pexels |
 
-Las ilustraciones son propias y salen del logotipo. No hay fotos de stock.
+Las capturas de `assets/portada/` son de páginas diseñadas por Vocera; las marcas que aparecen son de sus dueños. Las demás ilustraciones son propias.
 
 ## Base de datos
 Los formularios se guardan en `datos.vocera.lat` (hosting Stellar Plus, PHP y SQLite). El código está en la rama `servidor`; la base, en `~/vocera-privado` del hosting, nunca en este repositorio. Si la base no responde, las consultas van a la hoja de Google de reserva y las postulaciones ofrecen WhatsApp.

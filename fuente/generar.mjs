@@ -68,47 +68,9 @@ const servicios = [
   { f: 'video', h: 'creatividad.html', n: 'Creatividad', d: 'Marca, campañas y contenido que se reconocen aunque tapes el logo.' },
   { f: 'web', h: 'tecnologia.html', n: 'Tecnología', d: 'Webs, cotizadores y automatizaciones que convierten visitas en pedidos.' }
 ];
-const opc = (n, tipo, l) => `<div class="opciones">${l.map(o => `<label class="opcion"><input type="${tipo}" name="${n}" value="${o}"><span>${o}</span></label>`).join('')}</div>`;
-const contacto = `<section class="contacto" id="contacto" data-tema="papel">
-<div class="contacto__txt"><h2>Cuéntanos qué vendes.</h2><p>Con eso preparamos la primera reunión.</p>
-<p class="directo"><a href="${wa('Hola, Vocera. Quiero conversar sobre mi empresa.')}" target="_blank" rel="noopener">${WAV}</a><a href="mailto:${CORREO}">${CORREO}</a></p></div>
-<div><form id="form-contacto" novalidate>
-<div class="campo"><label for="c-marca">Empresa</label><input id="c-marca" name="marca" autocomplete="organization" maxlength="200" aria-describedby="c-marca-e"><p class="campo__error" id="c-marca-e" role="alert"></p></div>
-<div class="campo"><label for="c-email">Correo</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="c-email-e"><p class="campo__error" id="c-email-e" role="alert"></p></div>
-<div class="campo"><label for="c-telefono">WhatsApp (opcional)</label><input id="c-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" aria-describedby="c-telefono-e"><p class="campo__error" id="c-telefono-e" role="alert"></p></div>
-<div class="campo"><label for="c-reunion">¿Cuándo nos reunimos?</label><select id="c-reunion" name="reunion"><option value="">Lo coordinamos</option><option>Esta semana, por la mañana</option><option>Esta semana, por la tarde</option><option>La próxima semana</option></select></div>
-<details class="ancho"><summary>Agregar más detalles</summary><div class="mas">
-<div class="campo"><label for="c-objetivo">Objetivo</label><select id="c-objetivo" name="objetivo"><option value="">Elige uno</option>${['Recibir más consultas', 'Lanzar un producto o servicio', 'Diferenciar mi marca', 'Vender más en tiendas', 'Otro'].map(o => `<option>${o}</option>`).join('')}</select></div>
-<div class="campo"><label for="c-web">Web o redes</label><input id="c-web" name="web" maxlength="200"></div>
-<div class="campo ancho"><label for="c-mensaje">Mensaje</label><textarea id="c-mensaje" name="mensaje" rows="3" maxlength="1500"></textarea></div></div></details>
-<div class="trampa" aria-hidden="true"><label>No llenar<input name="sitio" tabindex="-1" autocomplete="off"></label></div>
-<div class="campo acepto ancho"><label><input type="checkbox" name="acepto" id="c-acepto" aria-describedby="c-acepto-e"><span>Autorizo a Vocera a usar estos datos para responder mi consulta y a guardarlos en servidores fuera del Perú. <a href="/privacidad">Política de privacidad</a></span></label><p class="campo__error" id="c-acepto-e" role="alert"></p></div>
-<div class="campo acepto ancho"><label><input type="checkbox" name="promos" id="c-promos"><span>Quiero recibir novedades y promociones de Vocera por WhatsApp o correo (opcional). Puedo darme de baja cuando quiera.</span></label></div>
-<button class="btn" type="submit">Pedir reunión</button></form>
-<div class="listo" id="fin-contacto" tabindex="-1" role="status" hidden><h3></h3><p></p><a class="btn" href="#" target="_blank" rel="noopener">Continuar en WhatsApp</a></div></div>
-</section>`;
-pagina({
-  archivo: 'index.html', titulo: 'Vocera | Agencia de marketing y trade marketing en Perú', js: ['escena', 'portada', 'plan'],
-  desc: 'Marketing, trade marketing, creatividad y tecnología para que tu marca se entienda, se encuentre y se compre. Agencia en Perú.',
-  cuerpo: `<section class="porta" data-tema="senal"><canvas aria-hidden="true"></canvas><img class="porta__fija" src="assets/img/senal-onda.webp" alt="" width="1440" height="900">
-<h1>Hacemos ruido <br>donde se vende.</h1>
-<div class="dice" aria-live="polite"><div><p>Somos la agencia que lleva tu marca desde la primera idea hasta la caja.</p><a class="btn btn--claro" href="#pedido">Arma tu pedido</a></div>
-${servicios.map(x => `<div hidden><p>${x.d}</p><a class="btn btn--claro" href="${x.h}">Ver ${x.n.toLowerCase()}</a></div>`).join('\n')}</div>
-<div class="serv" role="group" aria-label="Servicios">${servicios.map(x => `<button type="button" aria-pressed="false" data-forma="${x.f}"><span>${x.n}</span></button>`).join('')}</div>
-</section>
-<section class="dia" data-tema="papel"><h2>Una venta empieza antes de la caja.</h2>
-<p class="dia__rel"><span><time>8:10</time> Rosa ve tu galleta en un video.</span> <span><time>13:20</time> La reconoce en la bodega y compra una.</span> <span><time>16:45</time> Busca tu marca y encuentra tu web.</span> <span><time>17:02</time> Pide tres cajas por WhatsApp.</span></p>
-<p class="dia__pie">Rosa es un ejemplo. Para que compre hacen falta <a href="creatividad.html">el video</a>, <a href="trade-marketing.html">la exhibición en la bodega</a>, <a href="tecnologia.html">la web</a> y <a href="marketing.html">el plan</a> que los pone de acuerdo. Hacemos los cuatro.</p>
-</section>
-<section class="pedido" id="pedido" data-tema="cielo"><div class="pedido__preg" id="plan"><h2>Arma tu pedido.</h2>
-<fieldset><legend>Quiero</legend>${opc('objetivo', 'radio', ['Recibir más consultas', 'Lanzar algo nuevo', 'Que me elijan a mí', 'Vender más en tiendas'])}</fieldset>
-<fieldset><legend>Hoy me compran por</legend>${opc('canal', 'checkbox', ['Redes', 'WhatsApp', 'Mi local', 'Bodegas o distribuidores', 'Vendedores'])}</fieldset>
-<fieldset><legend>Me falta</legend>${opc('falta', 'checkbox', ['Página web', 'Logo y marca', 'Contenido', 'Presencia en tiendas', 'Un plan'])}</fieldset></div>
-<div class="ticket" aria-live="polite"><p class="ticket__cab">${marca}<span>Pedido</span></p><div class="ticket__lin"><p class="ticket__vacio">Marca qué quieres y el pedido se escribe solo.</p></div><a class="btn" href="#" target="_blank" rel="noopener" hidden>Enviar pedido por WhatsApp</a></div>
-</section>
-${contacto}
-<a class="tira" href="trabaja.html"><span>¿Sabes vender? Trabaja con nosotros.</span></a>`
-});
+/* Portada: página propia en fuente/portada.html, con sus estilos, código e imágenes en assets/portada/. Si cambias esos archivos, sube VP. */
+const VP = '20261224a';
+mkdirSync(SAL, { recursive: true }); writeFileSync(join(SAL, 'index.html'), readFileSync(join(raiz, 'fuente/portada.html'), 'utf8').replaceAll('{{V}}', VP));
 
 /* ---------- Servicios ---------- */
 const servicio = ({ archivo, f, titulo, desc, h1, sub, dolor, incluye, nota, pasos, pide }) => {
